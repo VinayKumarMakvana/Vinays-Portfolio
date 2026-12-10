@@ -1,101 +1,109 @@
 @import "tailwindcss";
 
+:root {
+  /* Modern Classic Royal — Warm Linen (#e8e4f0), Cashmere Silk (#f6f4fa), Deep Espresso (#3b1e2e) & Brushed Gold (#c8a862) */
+  --linen: #e8e4f0;
+  --cashmere: #f6f4fa;
+  --espresso: #3b1e2e;
+  --espresso-deep: #26131e;
+  --gold: #c8a862;
+  --gold-bright: #dfc17f;
+  --gold-deep: #6d3652;
+  --ink-main: #1d1824;
+  --ink-muted: #594d62;
+  --hairline: rgba(59, 30, 46, 0.12);
+
+  --surface-page: #e8e4f0;
+  --surface-alt: #f6f4fa;
+  --surface-card: #f6f4fa;
+  --ink-sub: #594d62;
+  --accent-link: #6d3652;
+  --border-line: rgba(59, 30, 46, 0.12);
+
+  --background: #e8e4f0;
+  --foreground: #1d1824;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-accent-primary: var(--accent-primary);
-  --color-accent-secondary: var(--accent-secondary);
-  --color-accent-tertiary: var(--accent-tertiary);
-  
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-}
+  --color-linen: var(--linen);
+  --color-cashmere: var(--cashmere);
+  --color-espresso: var(--espresso);
+  --color-gold: var(--gold);
 
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  --background: #03060C;
-  --foreground: #FAFAFA;
-  --accent-primary: #4F8AFF;
-  --accent-secondary: #B026FF;
-  --accent-tertiary: #00D4FF;
-}
-
-.dark {
-  --background: #03060C;
-  --foreground: #FAFAFA;
-  --accent-primary: #4F8AFF;
-  --accent-secondary: #B026FF;
-  --accent-tertiary: #00D4FF;
+  --font-serif: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-editorial), Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  color-scheme: light;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  background-image: 
-    linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size: 50px 50px;
+  background-color: #e8e4f0;
+  color: #1d1824;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
-  background: var(--accent-primary);
-  color: #fff;
+  background-color: #3b1e2e;
+  color: #f6f4fa;
 }
 
+/* Precision architectural scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #03060C;
+  background: #e8e4f0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1A2639;
-  border-radius: 10px;
+  background: #c8a862;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+  background: #3b1e2e;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
+/* Subtle architectural linen hairline grid + warm gold sunburst ambience */
+.bg-swiss-grid {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% 8%, rgba(200, 168, 98, 0.16), transparent 70%),
+    linear-gradient(to right, rgba(59, 30, 46, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 30, 46, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px, 72px 72px;
 }
 
-.glass {
-  background: rgba(10, 15, 26, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-.glass-panel {
-  background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
-  border: 1px solid rgba(255,255,255,0.05);
-  backdrop-filter: blur(20px);
-}
-
-.text-glow {
-  text-shadow: 0 0 20px var(--accent-primary);
-}
-
-.dark .text-glow {
-  text-shadow: 0 0 30px rgba(79, 138, 255, 0.4);
-}
-
-.bg-mesh {
-  background-color: transparent;
-  background-image: 
-    radial-gradient(at 50% 0%, rgba(79, 138, 255, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 50%, rgba(176, 38, 255, 0.1) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(0, 212, 255, 0.1) 0px, transparent 50%);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

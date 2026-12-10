@@ -1,300 +1,493 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Circle, Rocket } from "lucide-react";
-import { FaReact, FaNodeJs, FaPython, FaInstagram } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-import { SiNextdotjs, SiTypescript, SiJavascript, SiMongodb, SiCplusplus } from "react-icons/si";
-import { Caveat } from "next/font/google";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "framer-motion";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Eye,
+  FileText,
+  Globe2,
+  GraduationCap,
+  Layers,
+} from "lucide-react";
+import { projectsData, siteProfile, type ProjectItem } from "@/data/portfolio";
+import {
+  CountUpMetric,
+  Magnetic,
+  RevealLine,
+  SpotlightCard,
+} from "@/components/MotionPrimitives";
+import { HeroCanvas } from "@/components/HeroCanvas";
 
-const caveat = Caveat({ subsets: ["latin"], weight: ["400", "700"] });
+interface HeroProps {
+  onInspectProject: (project: ProjectItem) => void;
+}
 
-const GithubIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-  </svg>
-);
+const spotlightSystems = [projectsData[1], projectsData[5], projectsData[0]];
 
-const LinkedinIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-  </svg>
-);
+export function Hero({ onInspectProject }: HeroProps) {
+  const [selectedId, setSelectedId] = useState(spotlightSystems[0].id);
+  const [copied, setCopied] = useState(false);
+  const [utcTime, setUtcTime] = useState<string>("");
+  const [isDesktop, setIsDesktop] = useState(false);
 
-const MailIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-    <polyline points="22,6 12,13 2,6" />
-  </svg>
-);
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollY, scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const monolithY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+  const bentoScale = useTransform(scrollYProgress, [0, 1], [1, 0.975]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const headlineOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.7]);
 
-const Terminal = () => {
-  const [displayText, setDisplayText] = useState("");
-  const fullText = `> A student\n> A problem solver\n> A full-stack developer with AI\n> An open source enthusiast\n> Always learning...\n> Building something awesome...`;
+  const scrollVelocity = useVelocity(scrollY);
+  const rawSkew = useTransform(scrollVelocity, [-1800, 1800], [-4, 4]);
+  const smoothSkew = useSpring(rawSkew, { stiffness: 220, damping: 28 });
+
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const rawTiltX = useMotionValue(0);
+  const rawTiltY = useMotionValue(0);
+  const tiltX = useSpring(rawTiltX, { stiffness: 220, damping: 24 });
+  const tiltY = useSpring(rawTiltY, { stiffness: 220, damping: 24 });
+
+  const handleShowcaseMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!isDesktop || !showcaseRef.current) return;
+    const rect = showcaseRef.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rawTiltY.set(px * 4.5);
+    rawTiltX.set(-py * 3.5);
+    showcaseRef.current.style.setProperty("--sx", `${e.clientX - rect.left}px`);
+    showcaseRef.current.style.setProperty("--sy", `${e.clientY - rect.top}px`);
+    showcaseRef.current.style.setProperty("--sheen", "1");
+  };
+
+  const handleShowcaseMouseLeave = () => {
+    rawTiltX.set(0);
+    rawTiltY.set(0);
+    showcaseRef.current?.style.setProperty("--sheen", "0");
+  };
 
   useEffect(() => {
-    let currentText = "";
-    let currentIndex = 0;
-
-    const interval = setInterval(() => {
-      if (currentIndex < fullText.length) {
-        currentText += fullText[currentIndex];
-        setDisplayText(currentText);
-        currentIndex++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 40);
-
-    return () => clearInterval(interval);
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const syncDesktop = () => setIsDesktop(mq.matches);
+    syncDesktop();
+    mq.addEventListener("change", syncDesktop);
+    return () => mq.removeEventListener("change", syncDesktop);
   }, []);
 
+  useEffect(() => {
+    const updateClock = () => {
+      const now = new Date();
+      const ist = now.toLocaleTimeString("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      const gmt = now.toLocaleTimeString("en-GB", {
+        timeZone: "UTC",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      setUtcTime(`IST ${ist} • UTC ${gmt}`);
+    };
+    updateClock();
+    const id = setInterval(updateClock, 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(siteProfile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const activeSystem =
+    spotlightSystems.find((p) => p.id === selectedId) ?? spotlightSystems[0];
+
   return (
-    <div className="w-full bg-[#0A0F1C]/90 backdrop-blur-md rounded-xl border border-white/10 p-4 font-mono text-xs text-white/70 shadow-2xl">
-      <div className="flex gap-2 mb-3">
-        <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
-        <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
-        <div className="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
-      </div>
-      <div className="text-green-400 font-semibold mb-2 tracking-wide">vinay@developer:~$ <span className="text-white">whoami</span></div>
-      <div className="whitespace-pre-line leading-[1.8] text-white/80 text-[11px]">{displayText}</div>
-      <div className="animate-pulse w-2 h-4 bg-white mt-1 inline-block"></div>
-    </div>
-  );
-};
+    <section
+      ref={heroRef}
+      id="home"
+      className="relative overflow-hidden bg-[#efe9df] bg-swiss-grid pt-20 pb-6 text-[#1f1b18] md:pt-24 md:pb-8"
+    >
+      {/* Centered Three.js Sculptural Sunburst Rings */}
+      <HeroCanvas />
 
-export function Hero() {
-  return (
-    <section className="relative min-h-screen flex flex-col overflow-hidden bg-[#030610]" id="home">
-      
-      {/* Restored Original Hero Background Image - Made Responsive */}
-      <div 
-        className="absolute top-0 left-0 right-0 h-[100vh] lg:h-auto lg:inset-0 z-0 bg-cover bg-[center_top] md:bg-[center_15%] lg:bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('/hero-portrait-new.jpg')`,
-        }}
-      />
-
-      {/* Mobile-only soft gradient to ensure text remains readable when stacked over the image */}
-      <div className="absolute top-0 left-0 right-0 h-[100vh] bg-gradient-to-b from-[#030610]/60 via-transparent to-[#030610] z-0 pointer-events-none lg:hidden block" />
-
-      {/* Subtle bottom gradient to blend into next section */}
-      <div className="absolute top-0 left-0 right-0 h-[100vh] lg:h-auto lg:inset-0 bg-gradient-to-b from-transparent via-[#030610]/50 to-[#030610] z-0 pointer-events-none" />
-
-      {/* Main Grid Layout */}
-      <div className="relative z-10 flex-grow flex flex-col">
-
-        {/* Navbar spacer */}
-        <div className="h-[72px]" />
-
-        <div className="flex-grow grid grid-cols-12 items-center max-w-[1600px] mx-auto w-full px-6 xl:px-12 gap-0">
-
-          {/* ===== LEFT COLUMN: Text (4 cols) ===== */}
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+        {/* Clean Centered Editorial Statement */}
+        <motion.div
+          style={isDesktop ? { y: headlineY, opacity: headlineOpacity } : undefined}
+          className="mx-auto max-w-3xl text-center"
+        >
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="col-span-12 lg:col-span-5 xl:col-span-4 flex flex-col gap-5 py-10 lg:py-0 z-20"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-[#231f1d]/14 bg-[#f8f5ef]/90 px-4 py-1.5 font-mono text-[11px] text-[#1f1b18] shadow-xs backdrop-blur-md"
           >
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-white/50 bg-white/5 w-fit px-3 py-1.5 rounded-full border border-white/10">
-              <Rocket className="w-3 h-3 text-white/70" />
-              FULL-STACK DEVELOPER WITH AI
-            </div>
-
-            {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white drop-shadow-md">
-              Building Ideas <br />
-              Into{" "}
-              <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 text-transparent bg-clip-text">
-                Real Products.
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c48f36] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c48f36]" />
+            </span>
+            <span className="truncate font-semibold">
+              Open Worldwide • Full-Time, Internships &amp; Global Relocation
+            </span>
+            {utcTime && (
+              <span className="hidden sm:inline-flex items-center gap-1 border-l border-[#231f1d]/15 pl-2 text-[#9c6d22]">
+                <Globe2 className="h-3 w-3" aria-hidden="true" />
+                {utcTime}
               </span>
-            </h1>
+            )}
+          </motion.div>
 
-            {/* Subtext - Removed bg-black/20 and blur */}
-            <p className="text-sm text-white/80 max-w-sm leading-relaxed drop-shadow-sm">
-              I'm <strong className="text-white font-semibold">Vinay Kumar Makvana</strong>, a BCA student and a Full-Stack Developer with AI who loves building modern web applications, solving real-world problems, and exploring the power of AI to create meaningful products.
-            </p>
+          <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9c6d22] sm:text-xs">
+            FULL-STACK DEVELOPER • PYTHON, JAVA &amp; TYPESCRIPT
+          </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 mt-1">
-              <motion.a
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+          <h1 className="font-serif text-[2.5rem] font-bold leading-[1.03] tracking-[-0.035em] text-[#1f1b18] sm:text-[3.75rem] lg:text-[4.65rem]">
+            <RevealLine delay={0.02}>Full-Stack Developer</RevealLine>
+            <RevealLine delay={0.12}>
+              <span className="font-editorial bg-gradient-to-r from-[#231f1d] via-[#9c6d22] to-[#c48f36] bg-clip-text pr-1 text-[1.05em] text-transparent">
+                Building at Scale.
+              </span>
+            </RevealLine>
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#655a50] sm:text-lg"
+          >
+            I&apos;m{" "}
+            <strong className="font-semibold text-[#1f1b18]">
+              {siteProfile.name}
+            </strong>{" "}
+            — building end-to-end production web apps across Python FastAPI &amp;
+            RAG AI backends, Java Spring Boot APIs, and React &amp; Next.js.
+          </motion.p>
+
+          {/* Clean Centered Action Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.28 }}
+            className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+          >
+            <Magnetic className="w-full sm:w-auto">
+              <a
                 href="#projects"
-                className="px-6 py-2.5 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center gap-2 hover:bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_30px_rgba(37,99,235,0.6)] transition-all duration-300 group"
+                data-cursor="WORK"
+                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#231f1d] px-7 py-3 text-sm font-semibold text-[#f8f5ef] shadow-[0_12px_28px_-10px_rgba(35,31,29,0.45)] transition-colors hover:bg-[#9c6d22] sm:w-auto"
               >
-                View My Work <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                href="https://docs.google.com/document/d/1cW0W3FaR0ImNqtcg4APJV6QT8t3alWRQ/edit?usp=sharing"
-                target="_blank"
-                rel="noreferrer"
-                className="px-6 py-2.5 rounded-full border border-white/20 text-white font-medium text-sm flex items-center gap-2 hover:bg-white/5 transition-all"
+                Explore Case Studies
+                <ArrowDownRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </Magnetic>
+
+            <Magnetic className="w-full sm:w-auto">
+              <Link
+                href={siteProfile.resumeUrl}
+                data-cursor="PDF"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#231f1d]/18 bg-[#f8f5ef] px-6 py-3 text-sm font-semibold text-[#1f1b18] shadow-xs transition-colors hover:border-[#c48f36] sm:w-auto"
               >
-                <Circle className="w-3 h-3 border-2 rounded-full border-white/50" /> Download Resume
-              </motion.a>
+                <FileText className="h-4 w-4 text-[#9c6d22]" aria-hidden="true" />
+                ATS Resume
+              </Link>
+            </Magnetic>
+
+            <button
+              type="button"
+              onClick={copyEmail}
+              data-cursor="COPY"
+              className="inline-flex min-h-[48px] min-w-0 max-w-full items-center justify-center gap-2 rounded-full border border-[#231f1d]/14 bg-[#f8f5ef]/75 px-4 py-3 font-mono text-xs font-semibold text-[#655a50] transition-colors hover:border-[#c48f36] hover:text-[#1f1b18] cursor-pointer sm:w-auto"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#9c6d22]" aria-hidden="true" />
+                  <span>Copied Email</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 shrink-0 text-[#9c6d22]" aria-hidden="true" />
+                  <span className="truncate">{siteProfile.email}</span>
+                </>
+              )}
+            </button>
+          </motion.div>
+        </motion.div>
+
+        {/* Bento Architecture Showcase Deck */}
+        <div className="mt-7 grid items-stretch gap-4 lg:grid-cols-12 lg:gap-5">
+          {/* Left Featured Deep Espresso Statement Showcase Card (7 Cols) */}
+          <motion.div
+            ref={showcaseRef}
+            onMouseMove={handleShowcaseMouseMove}
+            onMouseLeave={handleShowcaseMouseLeave}
+            style={
+              isDesktop
+                ? {
+                    y: monolithY,
+                    scale: bentoScale,
+                    rotateX: tiltX,
+                    rotateY: tiltY,
+                    transformPerspective: 1200,
+                  }
+                : undefined
+            }
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#231f1d]/15 bg-[#231f1d] p-4 text-[#f8f5ef] shadow-[0_24px_60px_-20px_rgba(35,31,29,0.4)] sm:p-6 lg:col-span-7"
+          >
+            {/* Subtle Sunburst Specular Sheen */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 hidden transition-opacity duration-300 lg:block"
+              style={{
+                opacity: "var(--sheen, 0)",
+                background:
+                  "radial-gradient(460px circle at var(--sx, 50%) var(--sy, 50%), rgba(217, 173, 91, 0.16), transparent 65%)",
+              }}
+            />
+
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#f8f5ef]/12 pb-3.5">
+              <div className="flex flex-wrap gap-1.5">
+                {spotlightSystems.map((item) => {
+                  const active = item.id === activeSystem.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setSelectedId(item.id)}
+                      className={`relative rounded-full px-3 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                        active
+                          ? "text-[#231f1d]"
+                          : "border border-[#f8f5ef]/15 bg-[#181514] text-[#cfc6ba] hover:border-[#c48f36] hover:text-[#f8f5ef]"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="hero-bento-pill"
+                          transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                          className="absolute inset-0 rounded-full bg-[#d9ad5b]"
+                        />
+                      )}
+                      <span className="relative z-10">{item.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="font-mono text-[11px] font-semibold text-[#d9ad5b]">
+                #{activeSystem.number} • {activeSystem.badge}
+              </span>
             </div>
 
-            {/* Social Icons - Removed bg-black/20 and blur */}
-            <div className="flex items-center gap-5 mt-2">
-              <motion.a 
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                href="https://github.com/VinayKumarMakvana" target="_blank" rel="noreferrer" className="text-white/70 hover:text-white transition-colors"
+            <div className="relative z-10 mt-4">
+              <button
+                type="button"
+                onClick={() => onInspectProject(activeSystem)}
+                data-cursor="INSPECT"
+                aria-label={`Inspect ${activeSystem.title} architecture`}
+                className="group relative block aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#c48f36]/30 bg-[#181514] text-left cursor-pointer"
               >
-                <GithubIcon className="w-5 h-5" />
-              </motion.a>
-              <motion.a 
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                href="https://www.linkedin.com/in/vinay-kumar-makvana-2371ba391/" target="_blank" rel="noreferrer" className="text-white/70 hover:text-white transition-colors"
-              >
-                <LinkedinIcon className="w-5 h-5" />
-              </motion.a>
-              <motion.a 
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                href="https://x.com/Vinayta30557451" target="_blank" rel="noreferrer" className="text-white/70 hover:text-white transition-colors"
-              >
-                <FaXTwitter className="w-5 h-5" />
-              </motion.a>
-              <motion.a 
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                href="https://www.instagram.com/vi.naytailor" target="_blank" rel="noreferrer" className="text-white/70 hover:text-white transition-colors"
-              >
-                <FaInstagram className="w-5 h-5" />
-              </motion.a>
-              <motion.a 
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                href="mailto:vkmakvana.dev@gmail.com" className="text-white/70 hover:text-white transition-colors"
-              >
-                <MailIcon className="w-5 h-5" />
-              </motion.a>
-            </div>
-
-            {/* Tech Stack Row */}
-            <div className="flex flex-col xl:flex-row xl:items-center gap-4 mt-4 pt-5 border-t border-white/10 lg:border-white/20">
-              <span className="text-[10px] font-bold tracking-widest text-white/60 uppercase whitespace-nowrap">TECH STACK</span>
-              <div className="flex flex-wrap items-center gap-3 lg:gap-4">
-                {[
-                  { icon: <FaReact className="text-[#61DAFB] w-4 h-4" />, name: "React" },
-                  { icon: <SiNextdotjs className="text-white w-4 h-4" />, name: "Next.js" },
-                  { icon: <SiJavascript className="text-[#F7DF1E] w-4 h-4" />, name: "JavaScript" },
-                  { icon: <SiTypescript className="text-[#3178C6] w-4 h-4" />, name: "TypeScript" },
-                  { icon: <FaNodeJs className="text-[#339933] w-4 h-4" />, name: "Node.js" },
-                  { icon: <FaPython className="text-[#3776AB] w-4 h-4" />, name: "Python" },
-                  { icon: <SiMongodb className="text-[#47A248] w-4 h-4" />, name: "MongoDB" },
-                  { icon: <SiCplusplus className="text-[#00599C] w-4 h-4" />, name: "C++" },
-                ].map((tech, i) => (
-                  <motion.div 
-                    key={i}
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="flex items-center gap-1.5 cursor-pointer"
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeSystem.id}
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative h-full w-full"
                   >
-                    {tech.icon}
-                    <span className="text-[11px] font-semibold text-white/80 hidden sm:block">{tech.name}</span>
+                    <Image
+                      src={activeSystem.images[0]}
+                      alt={`${activeSystem.title} — ${activeSystem.subtitle}`}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 55vw"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#181514]/85 via-transparent to-transparent" />
                   </motion.div>
-                ))}
+                </AnimatePresence>
+                <div className="absolute right-3.5 bottom-3 left-3.5">
+                  <p className="truncate font-serif text-xl font-bold leading-none text-[#f8f5ef] sm:text-2xl">
+                    {activeSystem.title}
+                  </p>
+                  <p className="mt-1 truncate font-mono text-[11px] text-[#d9ad5b]">
+                    {activeSystem.subtitle}
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2.5 font-mono text-xs">
+              <span className="text-[#cfc6ba]">
+                Click screenshot to inspect pipeline &amp; trade-offs
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onInspectProject(activeSystem)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#f8f5ef]/20 bg-[#181514] px-3.5 py-1.5 font-semibold text-[#f8f5ef] hover:border-[#c48f36] cursor-pointer"
+                >
+                  <Eye className="h-3.5 w-3.5 text-[#d9ad5b]" aria-hidden="true" />
+                  Case Study
+                </button>
+                <a
+                  href={activeSystem.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#c48f36] px-3.5 py-1.5 font-bold text-[#181514] hover:bg-[#f8f5ef]"
+                >
+                  Open Live
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </motion.div>
 
-          {/* ===== CENTER COLUMN: Empty Spacer (4 cols) ===== */}
-          <div className="col-span-12 lg:col-span-4 relative hidden lg:flex min-h-[90vh] justify-center items-center pointer-events-none">
-            {/* Handwritten overlay text */}
-            <div className={`absolute top-[10%] lg:top-[28%] left-[0%] lg:left-[5%] z-30 -rotate-12 ${caveat.className} hidden md:block`}>
-              <div className="text-2xl text-white/60 leading-none drop-shadow-md">Better<br />Ideas<br />Brighter<br />Future</div>
-            </div>
-          </div>
-
-          {/* ===== RIGHT COLUMN: Terminal + Quote + Tech (3 cols) ===== */}
+          {/* Right Bento Summary Stack (5 Cols) */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="col-span-12 lg:col-span-3 flex flex-col gap-4 pt-4 pb-12 lg:py-0 z-20"
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="flex min-w-0 flex-col gap-4 lg:col-span-5"
           >
-            {/* Terminal */}
-            <Terminal />
-
-            {/* Currently Focused Box */}
-            <div className="rounded-xl border border-white/10 bg-[#0A0F1C]/70 backdrop-blur-md p-5 flex flex-col gap-3 shadow-xl mt-4">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center justify-center w-4 h-4 rounded-full border border-white/20">
-                  <div className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
-                </div>
-                <span className="text-sm font-semibold text-white/90">Currently Focused</span>
+            <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-5 shadow-xs transition-transform duration-300 hover:-translate-y-0.5">
+              <div className="flex items-center justify-between font-mono text-xs text-[#9c6d22]">
+                <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider">
+                  <Layers className="h-4 w-4" aria-hidden="true" />
+                  Core Developer Stack
+                </span>
+                <span>Py #1 • Java #2</span>
               </div>
-              <ul className="space-y-3">
+              <h2 className="mt-2.5 font-serif text-xl font-bold tracking-tight text-[#1f1b18] sm:text-2xl">
+                Full-Stack Web + Applied AI
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#655a50]">
+                Async Python FastAPI &amp; ChromaDB RAG pipelines, Java 21+
+                Spring Boot WebSocket services, and Next.js 16 + TypeScript.
+              </p>
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
                 {[
-                  "Building Full-Stack Web Apps",
-                  "Integrating AI into Real Products",
-                  "Improving Software Engineering Skills",
-                  "Practicing DSA & System Design"
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-[11.5px] text-white/60">
-                    <div className="flex items-center justify-center w-3.5 h-3.5 rounded-full border border-white/20 mt-0.5 shrink-0">
-                      <div className="w-1 h-1 rounded-full bg-white/40" />
-                    </div>
-                    <span>{item}</span>
-                  </li>
+                  "Python • FastAPI",
+                  "Java • Spring Boot",
+                  "Next.js 16",
+                  "TypeScript",
+                  "PostgreSQL",
+                  "MongoDB",
+                  "Docker",
+                ].map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-full border border-[#231f1d]/12 bg-[#efe9df] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1f1b18]"
+                  >
+                    {chip}
+                  </span>
                 ))}
-              </ul>
+              </div>
+            </SpotlightCard>
+
+            {/* Study & Certifications Overview inside Hero */}
+            <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-5 shadow-xs transition-transform duration-300 hover:-translate-y-0.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#9c6d22]">
+                <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider">
+                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                  Study &amp; Certification
+                </span>
+                <span className="rounded-full bg-[#c48f36]/18 px-2.5 py-0.5 text-[10px] font-bold text-[#7a5317]">
+                  {siteProfile.education.period} • {siteProfile.education.status}
+                </span>
+              </div>
+              <p className="mt-2 font-serif text-lg font-bold leading-snug text-[#1f1b18]">
+                {siteProfile.education.degree}
+              </p>
+              <p className="mt-0.5 text-xs font-medium leading-snug text-[#655a50]">
+                {siteProfile.education.university}
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-[#231f1d]/10 pt-2.5 text-xs">
+                <span className="font-semibold text-[#1f1b18]">
+                  {siteProfile.certifications[0].name} Certification
+                </span>
+                <span className="rounded-full border border-[#9c6d22]/25 bg-[#efe9df] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7a5317]">
+                  {siteProfile.certifications[0].period} •{" "}
+                  {siteProfile.certifications[0].status}
+                </span>
+              </div>
+            </SpotlightCard>
+
+            <div className="grid grid-cols-3 gap-3 rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5 sm:p-5">
+              <div>
+                <p className="font-serif text-2xl font-bold text-[#1f1b18] sm:text-3xl">
+                  <CountUpMetric target={6} padZero />
+                </p>
+                <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
+                  Live Production Builds
+                </p>
+              </div>
+              <div>
+                <p className="font-serif text-2xl font-bold text-[#9c6d22] sm:text-3xl">
+                  <CountUpMetric target={2} suffix=" Client" />
+                </p>
+                <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
+                  Production Deliveries
+                </p>
+              </div>
+              <div>
+                <p className="font-serif text-2xl font-bold text-[#1f1b18] sm:text-3xl">
+                  <CountUpMetric target={100} suffix="%" />
+                </p>
+                <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
+                  End-to-End Ownership
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
-          
-        {/* Missing 4 Boxes at the bottom of Hero */}
-        <div className="w-full max-w-[1600px] mx-auto px-6 xl:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-10 z-20">
-            <motion.div whileHover={{ scale: 1.02 }} className="p-5 rounded-2xl bg-[#0A0F1C]/70 backdrop-blur-md border border-white/10 hover:border-indigo-500/30 transition-colors flex items-start gap-4 shadow-xl">
-              <div className="shrink-0 p-3 rounded-xl bg-blue-500/10 text-blue-400">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" /></svg>
-              </div>
-              <div>
-                <h4 className="text-white font-bold text-sm mb-1">Full-Stack<br/>Development</h4>
-                <p className="text-white/50 text-xs">Modern web applications from frontend to deployment.</p>
-              </div>
-            </motion.div>
+      </div>
 
-            <motion.div whileHover={{ scale: 1.02 }} className="p-5 rounded-2xl bg-[#0A0F1C]/70 backdrop-blur-md border border-white/10 hover:border-purple-500/30 transition-colors flex items-start gap-4 shadow-xl">
-              <div className="shrink-0 p-3 rounded-xl bg-purple-500/10 text-purple-400">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
-              </div>
-              <div>
-                <h4 className="text-white font-bold text-sm mb-1">AI-Powered<br/>Products</h4>
-                <p className="text-white/50 text-xs">Integrating LLMs & AI into real-world solutions.</p>
-              </div>
-            </motion.div>
-
-            <motion.div whileHover={{ scale: 1.02 }} className="p-5 rounded-2xl bg-[#0A0F1C]/70 backdrop-blur-md border border-white/10 hover:border-blue-500/30 transition-colors flex items-start gap-4 shadow-xl">
-              <div className="shrink-0 p-3 rounded-xl bg-blue-500/10 text-blue-400">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-              </div>
-              <div>
-                <h4 className="text-white font-bold text-sm mb-1">Software<br/>Engineering</h4>
-                <p className="text-white/50 text-xs">Strong CS fundamentals and system design.</p>
-              </div>
-            </motion.div>
-
-            <motion.div whileHover={{ scale: 1.02 }} className="p-5 rounded-2xl bg-[#0A0F1C]/70 backdrop-blur-md border border-white/10 hover:border-orange-500/30 transition-colors flex items-start gap-4 shadow-xl">
-              <div className="shrink-0 p-3 rounded-xl bg-orange-500/10 text-orange-400">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-              </div>
-              <div>
-                <h4 className="text-white font-bold text-sm mb-1">Problem Solving<br/><span className="text-xs text-white/50 font-normal">C++ • DSA</span></h4>
-                <p className="text-white/50 text-xs">Analytical thinking and optimized solutions.</p>
-              </div>
-            </motion.div>
-          </div>
+      {/* Velocity-Reactive Scroll Ticker */}
+      <div className="relative z-10 mt-8 overflow-hidden border-y border-[#231f1d]/15 bg-[#231f1d] py-3 text-[#f8f5ef]">
+        <motion.div
+          style={{ skewX: smoothSkew }}
+          className="flex w-max items-center gap-8 whitespace-nowrap animate-[marquee_28s_linear_infinite]"
+        >
+          {[...siteProfile.techMarquee, ...siteProfile.techMarquee].map(
+            (tech, i) => (
+              <span
+                key={`${tech}-${i}`}
+                className="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#c48f36]" />
+                {tech}
+              </span>
+            )
+          )}
+        </motion.div>
       </div>
     </section>
   );
