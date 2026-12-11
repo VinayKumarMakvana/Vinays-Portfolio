@@ -420,7 +420,7 @@ export function Hero({ onInspectProject }: HeroProps) {
                   Study &amp; Certification
                 </span>
                 <span className="rounded-full bg-[#c48f36]/18 px-2.5 py-0.5 text-[10px] font-bold text-[#7a5317]">
-                  {siteProfile.education.period} • {siteProfile.education.status}
+                  {siteProfile.education.period} • {siteProfile.education.cgpa} CGPA
                 </span>
               </div>
               <p className="mt-2 font-serif text-lg font-bold leading-snug text-[#1f1b18]">
@@ -431,11 +431,10 @@ export function Hero({ onInspectProject }: HeroProps) {
               </p>
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-[#231f1d]/10 pt-2.5 text-xs">
                 <span className="font-semibold text-[#1f1b18]">
-                  {siteProfile.certifications[0].name} Certification
+                  {siteProfile.certifications[0].name} ({siteProfile.certifications[0].issuer})
                 </span>
                 <span className="rounded-full border border-[#9c6d22]/25 bg-[#efe9df] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7a5317]">
-                  {siteProfile.certifications[0].period} •{" "}
-                  {siteProfile.certifications[0].status}
+                  {siteProfile.certifications[0].period}
                 </span>
               </div>
             </SpotlightCard>

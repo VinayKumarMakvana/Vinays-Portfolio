@@ -75,14 +75,17 @@ export const siteProfile = {
     degree: "Bachelor of Computer Applications (BCA)",
     period: "2025 – 2028",
     status: "Pursuing",
+    cgpa: "7.9 / 10",
+    college: "Rajrani College, Kota",
     university:
-      "Makhanlal Chaturvedi National University of Journalism and Communication, Bhopal",
+      "Rajrani College, Kota (Affiliated to Makhanlal Chaturvedi National University of Journalism & Communication, Bhopal)",
     coursework:
       "Data Structures & Algorithms (Python & Java), DBMS, Operating Systems, and Computer Networks",
   },
   certifications: [
     {
-      name: "Full-Stack Development with AI",
+      name: "Full-Stack Development with AI Career Program",
+      issuer: "SkillEcted",
       period: "2026 – 2027",
       status: "In Progress",
     },
