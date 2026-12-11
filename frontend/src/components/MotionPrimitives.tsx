@@ -183,38 +183,6 @@ export function ScrollRule({
 }
 
 /**
- * Continuous scroll-driven vertical depth shift for editorial columns and frames.
- */
-export function ScrollParallax({
-  children,
-  offset = 24,
-  className = "",
-}: {
-  children: ReactNode;
-  offset?: number;
-  className?: string;
-}) {
-  const shouldReduceMotion = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
-  const smoothY = useSpring(y, { stiffness: 160, damping: 28 });
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div ref={ref} style={{ y: smoothY }} className={className}>
-      {children}
-    </motion.div>
-  );
-}
-
-/**
  * Scrubbed entrance frame: scales smoothly into sharp focus as the user scrolls to it.
  */
 export function ScrollScaleFrame({

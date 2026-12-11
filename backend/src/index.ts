@@ -34,7 +34,7 @@ app.use(cors({
   },
   credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: "16kb" }));
 
 // Rate Limiting (100 requests per 15 minutes)
 const apiLimiter = rateLimit({

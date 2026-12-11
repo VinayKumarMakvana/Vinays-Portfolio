@@ -12,6 +12,24 @@ interface CopilotResponseBody {
   mode: "llm" | "grounded" | "fallback";
 }
 
+const COPILOT_WINDOW_MS = 60_000;
+const COPILOT_MAX_REQUESTS = 20;
+const copilotRateLog = new Map<string, number[]>();
+
+function isCopilotRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const hits = (copilotRateLog.get(ip) ?? []).filter(
+    (t) => now - t < COPILOT_WINDOW_MS
+  );
+  if (hits.length >= COPILOT_MAX_REQUESTS) {
+    copilotRateLog.set(ip, hits);
+    return true;
+  }
+  hits.push(now);
+  copilotRateLog.set(ip, hits);
+  return false;
+}
+
 function resolveGroundedAnswer(question: string): CopilotResponseBody {
   const q = question.toLowerCase();
 
@@ -190,12 +208,34 @@ function resolveGroundedAnswer(question: string): CopilotResponseBody {
 
 export async function POST(request: Request) {
   try {
+    const clientIp =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+    if (isCopilotRateLimited(clientIp)) {
+      return NextResponse.json(
+        {
+          answer:
+            "Too many rapid questions. Please wait a minute or reach out via Email / WhatsApp.",
+          needsDirectContact: true,
+          mode: "fallback",
+        },
+        { status: 429 }
+      );
+    }
+
     const body = (await request.json()) as CopilotRequest;
-    const question = (body.question ?? "").trim();
+    const question =
+      typeof body.question === "string" ? body.question.trim() : "";
 
     if (!question) {
       return NextResponse.json(
         { error: "Please enter a question." },
+        { status: 400 }
+      );
+    }
+
+    if (question.length > 500) {
+      return NextResponse.json(
+        { error: "Question must be under 500 characters." },
         { status: 400 }
       );
     }
@@ -232,26 +272,31 @@ export async function POST(request: Request) {
     const geminiKey = process.env.GEMINI_API_KEY;
     if (geminiKey) {
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`,
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": geminiKey,
+          },
+          signal: AbortSignal.timeout(12000),
           body: JSON.stringify({
-            contents: [
-              {
-                role: "user",
-                parts: [
-                  {
-                    text: `You are Vinay Kumar Makvana's portfolio assistant for global technical recruiters and hiring teams worldwide.
+            systemInstruction: {
+              parts: [
+                {
+                  text: `You are Vinay Kumar Makvana's portfolio assistant for global technical recruiters and hiring teams worldwide.
 Rules:
 1. Answer strictly using the verified portfolio JSON below (never invent metrics, salary numbers, or private details).
 2. If the question asks for something not covered in the JSON (such as salary/rate, notice period, personal contact, visa specifics, or custom project quotes), reply in 1-2 polite sentences AND include the exact token [DIRECT_CONTACT] at the end so the UI shows Email & WhatsApp buttons.
 
-Portfolio JSON: ${portfolioContext}
-
-Recruiter question: ${question}`,
-                  },
-                ],
+Portfolio JSON: ${portfolioContext}`,
+                },
+              ],
+            },
+            contents: [
+              {
+                role: "user",
+                parts: [{ text: question }],
               },
             ],
           }),

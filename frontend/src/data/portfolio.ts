@@ -63,14 +63,6 @@ export const siteProfile = {
     "Docker",
     "GitHub Actions CI/CD",
   ],
-  outcomesMarquee: [
-    "End-to-End System Ownership",
-    "Real-Time WebSocket Backends",
-    "Production LLM & RAG Pipelines",
-    "Clean Modular Architecture",
-    "Global Remote Collaboration",
-    "Performance & Accessibility",
-  ],
   education: {
     degree: "Bachelor of Computer Applications (BCA)",
     period: "2025 – 2028",
