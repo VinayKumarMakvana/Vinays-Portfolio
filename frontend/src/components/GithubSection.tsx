@@ -67,7 +67,7 @@ export function GithubSection() {
   return (
     <section
       id="github"
-      className="overflow-x-clip border-t border-[#231f1d]/10 bg-[#efe9df] py-10 text-[#1f1b18] transition-colors md:py-14"
+      className="overflow-x-clip border-t border-[#231f1d]/10 bg-[#f8f5ef] py-10 text-[#1f1b18] transition-colors md:py-14"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -81,7 +81,7 @@ export function GithubSection() {
           >
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#9c6d22]">
-                05 / OPEN SOURCE &amp; PROBLEM SOLVING
+                06 / OPEN SOURCE &amp; PROBLEM SOLVING
               </p>
               <h2 className="mt-2 font-serif text-4xl font-bold leading-none tracking-tight text-[#1f1b18] sm:text-5xl">
                 <RevealInView>
@@ -99,7 +99,7 @@ export function GithubSection() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs">
+              <div className="rounded-2xl border border-[#231f1d]/12 bg-[#efe9df] p-4 shadow-xs">
                 <div className="flex items-center gap-2 font-mono text-xs text-[#9c6d22]">
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                   Repos
@@ -113,7 +113,7 @@ export function GithubSection() {
                       : "Public"}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs">
+              <div className="rounded-2xl border border-[#231f1d]/12 bg-[#efe9df] p-4 shadow-xs">
                 <div className="flex items-center gap-2 font-mono text-xs text-[#9c6d22]">
                   <Users className="h-4 w-4" aria-hidden="true" />
                   Followers
@@ -130,7 +130,7 @@ export function GithubSection() {
             </div>
 
             {/* Verified Coding Profiles & Problem Solving Card */}
-            <div className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-5 shadow-xs">
+            <div className="rounded-3xl border border-[#231f1d]/12 bg-[#efe9df] p-5 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#9c6d22]">
                   <Code2 className="h-4 w-4 text-[#c48f36]" aria-hidden="true" />
@@ -169,7 +169,7 @@ export function GithubSection() {
 
           {/* Right Calendar + Top Repos */}
           <div className="min-w-0 space-y-6 lg:col-span-8">
-            <ScrollScaleFrame className="min-w-0 rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs sm:p-6">
+            <ScrollScaleFrame className="min-w-0 rounded-3xl border border-[#231f1d]/12 bg-[#efe9df] p-4 shadow-xs sm:p-6">
               <div className="mb-4 flex items-center justify-between font-mono text-xs text-[#655a50]">
                 <span className="font-semibold uppercase tracking-wider text-[#9c6d22]">
                   Contribution Calendar
@@ -210,7 +210,7 @@ export function GithubSection() {
                   {[0, 1, 2, 3].map((item) => (
                     <div
                       key={item}
-                      className="h-24 animate-pulse rounded-2xl border border-[#231f1d]/10 bg-[#f8f5ef]"
+                      className="h-24 animate-pulse rounded-2xl border border-[#231f1d]/10 bg-[#efe9df]"
                     />
                   ))}
                 </div>
@@ -231,7 +231,7 @@ export function GithubSection() {
                         ease: [0.16, 1, 0.3, 1],
                       }}
                       whileHover={{ y: -3 }}
-                      className="group flex flex-col justify-between rounded-2xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs transition-colors hover:border-[#c48f36]"
+                      className="group flex flex-col justify-between rounded-2xl border border-[#231f1d]/12 bg-[#efe9df] p-4 shadow-xs transition-colors hover:border-[#c48f36]"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">

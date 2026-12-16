@@ -328,7 +328,7 @@ export function Hero({ onInspectProject }: HeroProps) {
                       alt={`${activeSystem.title} — ${activeSystem.subtitle}`}
                       fill
                       priority
-                      sizes="(max-width: 1024px) 100vw, 55vw"
+                      sizes="(max-width: 1024px) 92vw, 55vw"
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#181514]/85 via-transparent to-transparent" />

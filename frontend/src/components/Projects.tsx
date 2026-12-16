@@ -216,7 +216,7 @@ export function Projects({
                       src={project.images[0]}
                       alt={project.title}
                       fill
-                      sizes="100vw"
+                      sizes="(max-width: 1024px) 92vw, 480px"
                       className="object-cover object-top"
                     />
                   </div>

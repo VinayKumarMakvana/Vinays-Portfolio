@@ -25,6 +25,7 @@ const navLinks = [
   { name: "Work", href: "#projects" },
   { name: "Systems", href: "#systems" },
   { name: "Notes", href: "#writing" },
+  { name: "Certs", href: "#certificates" },
   { name: "Delivery", href: "#experience" },
   { name: "GitHub", href: "#github" },
 ];

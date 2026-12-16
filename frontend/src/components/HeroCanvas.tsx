@@ -114,10 +114,10 @@ export function HeroCanvas() {
     window.addEventListener("resize", onResize);
 
     let rafId = 0;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const animate = () => {
-      const t = clock.getElapsedTime();
+      const t = (performance.now() - startTime) / 1000;
       smoothX += (targetX - smoothX) * 0.035;
       smoothY += (targetY - smoothY) * 0.035;
 

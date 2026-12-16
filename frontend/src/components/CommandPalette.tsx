@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  Award,
   Briefcase,
   Check,
   Copy,
@@ -67,6 +68,16 @@ export function CommandPalette({
       run: () => {
         onOpenChange(false);
         router.push(siteProfile.resumeUrl);
+      },
+    },
+    {
+      id: "certificates",
+      label: "View Verified Certifications (SkillEcted)",
+      hint: "#certificates",
+      icon: <Award className="h-4 w-4 text-[#9c6d22]" aria-hidden="true" />,
+      run: () => {
+        onOpenChange(false);
+        document.getElementById("certificates")?.scrollIntoView({ behavior: "smooth" });
       },
     },
     {

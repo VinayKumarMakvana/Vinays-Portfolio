@@ -78,8 +78,8 @@ export const siteProfile = {
     {
       name: "Full-Stack Development with AI Career Program",
       issuer: "SkillEcted",
-      period: "2026 – 2027",
-      status: "Verified Flagship Program",
+      period: "Dec 2025 – Dec 2026",
+      status: "Issued Dec 2026",
       serialNo: "UJCEEBRC",
       verifyUrl:
         "https://www.skillected.com/share-certificate?serialno=UJCEEBRC",

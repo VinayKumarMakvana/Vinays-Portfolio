@@ -1,3 +1,5 @@
+import { certificatesData } from "@/data/certificates";
+
 export interface ResumeSkillRow {
   category: string;
   items: string;
@@ -70,7 +72,7 @@ export const resumeData: ResumeData = {
   },
 
   summary:
-    "Full-Stack Developer with AI specializing in end-to-end web applications, real-time WebSocket & REST APIs, and schema-enforced LLM workflows across Python (FastAPI), Java (Spring Boot), Next.js, and TypeScript. Proven record shipping production client platforms (Zipflo, Anant Movies) and AI tooling backed by PostgreSQL, MySQL, MongoDB, and Docker deployments.",
+    "Full-Stack Developer with AI specializing in end-to-end web applications, real-time WebSocket & REST APIs, and schema-enforced LLM workflows across Python (FastAPI), Java (Spring Boot), Next.js, and TypeScript. Completed SkillEcted's Full-Stack Development with AI Career Program (Dec 2025 – Dec 2026), with a proven record shipping production client platforms (Zipflo, Anant Movies) and AI tooling backed by PostgreSQL, MySQL, MongoDB, and Docker.",
 
   skills: [
     {
@@ -168,35 +170,14 @@ export const resumeData: ResumeData = {
   ],
 
   /**
-   * TODO: Replace verifyUrl & placeholder issuer names below with your real certificate links anytime.
+   * Synced automatically from src/data/certificates.ts so Portfolio & Resume stay identical.
    */
-  certifications: [
-    {
-      name: "Full-Stack Development with AI Career Program",
-      issuer: "SkillEcted",
-      meta: "2026–27 • ID: UJCEEBRC",
-      verifyUrl:
-        "https://www.skillected.com/share-certificate?serialno=UJCEEBRC",
-    },
-    {
-      name: "Python Backend & FastAPI Engineering",
-      issuer: "Verified Certificate Slot",
-      meta: "2026",
-      verifyUrl: "https://vinays-world.vercel.app/#systems",
-    },
-    {
-      name: "Full-Stack Web Development (React & Node.js)",
-      issuer: "Verified Certificate Slot",
-      meta: "2026",
-      verifyUrl: "https://vinays-world.vercel.app/#projects",
-    },
-    {
-      name: "Applied Generative AI & LLM Systems",
-      issuer: "Verified Certificate Slot",
-      meta: "2026",
-      verifyUrl: "https://vinays-world.vercel.app/#projects",
-    },
-  ],
+  certifications: certificatesData.map((cert) => ({
+    name: cert.name,
+    issuer: cert.issuer,
+    meta: `Enrolled ${cert.enrolled} • Issued ${cert.issued} • ID: ${cert.serialNo}`,
+    verifyUrl: cert.verifyUrl,
+  })),
 
   /**
    * Technical Expertise & Profile Highlights (synced with your 1st screenshot, trimmed only to fit 1 single line each).

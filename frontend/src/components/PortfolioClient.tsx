@@ -12,6 +12,7 @@ import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
 import { EngineeringDepth } from "@/components/EngineeringDepth";
 import { WritingSection } from "@/components/WritingSection";
+import { CertificatesSection } from "@/components/CertificatesSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { GithubSection } from "@/components/GithubSection";
 import { Contact } from "@/components/Contact";
@@ -56,6 +57,7 @@ export function PortfolioClient() {
         />
         <EngineeringDepth />
         <WritingSection />
+        <CertificatesSection />
         <ExperienceSection />
         <GithubSection />
         <Contact />

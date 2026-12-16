@@ -146,7 +146,7 @@ export function Contact() {
           {/* Left Column */}
           <div className="min-w-0 lg:col-span-5">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#d9ad5b]">
-              06 / START A CONVERSATION
+              07 / START A CONVERSATION
             </p>
             <h2 className="mt-2 font-serif text-4xl font-bold leading-none tracking-tight text-[#f8f5ef] sm:text-5xl lg:text-6xl">
               <RevealInView>

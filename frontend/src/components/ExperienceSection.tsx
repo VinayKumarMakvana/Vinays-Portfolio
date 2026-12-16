@@ -3,14 +3,11 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ArrowUpRight,
-  Award,
   CheckCircle2,
   FileText,
   Globe2,
   GraduationCap,
   Quote,
-  ShieldCheck,
 } from "lucide-react";
 import { experienceHighlights, siteProfile } from "@/data/portfolio";
 import {
@@ -40,14 +37,14 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="overflow-x-clip border-t border-[#231f1d]/10 bg-[#f8f5ef] py-10 text-[#1f1b18] transition-colors md:py-14"
+      className="overflow-x-clip border-t border-[#231f1d]/10 bg-[#efe9df] py-10 text-[#1f1b18] transition-colors md:py-14"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Left Sticky Editorial Summary (5 Cols) */}
           <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#9c6d22]">
-              04 / DELIVERY &amp; GLOBAL READINESS
+              05 / DELIVERY &amp; GLOBAL READINESS
             </p>
             <h2 className="mt-2 font-serif text-4xl font-bold leading-none tracking-tight text-[#1f1b18] sm:text-5xl">
               <RevealInView>
@@ -68,7 +65,7 @@ export function ExperienceSection() {
 
             {/* Readiness & Education Cards */}
             <div className="mt-5 space-y-3">
-              <div className="rounded-2xl border border-[#231f1d]/12 bg-[#efe9df] p-4">
+              <div className="rounded-2xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4">
                 <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#9c6d22]">
                   <Globe2 className="h-4 w-4 text-[#c48f36]" aria-hidden="true" />
                   Global Collaboration Readiness
@@ -80,7 +77,7 @@ export function ExperienceSection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#231f1d]/12 bg-[#efe9df] p-4">
+              <div className="rounded-2xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4">
                 <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#9c6d22]">
                   <GraduationCap
                     className="h-4 w-4 text-[#c48f36]"
@@ -112,62 +109,8 @@ export function ExperienceSection() {
             </div>
           </div>
 
-          {/* Right Deliverables Feed + Client Endorsements + Flagship Credential (7 Cols) */}
+          {/* Right Deliverables Feed + Client Endorsements (7 Cols) */}
           <div className="min-w-0 space-y-7 lg:col-span-7">
-            {/* Flagship Verified Certification Spotlight */}
-            <SpotlightCard
-              spotlightColor="rgba(217, 173, 91, 0.16)"
-              className="rounded-3xl border border-[#c48f36]/40 bg-[#231f1d] p-5 text-[#f8f5ef] shadow-[0_18px_42px_-16px_rgba(35,31,29,0.45)] sm:p-6"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c48f36]/20 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#d9ad5b]">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  Verified Flagship Credential
-                </span>
-                <span className="rounded-full border border-[#f8f5ef]/15 bg-[#181514] px-3 py-1 font-mono text-[11px] text-[#cfc6ba]">
-                  Serial: {siteProfile.certifications[0].serialNo}
-                </span>
-              </div>
-
-              <div className="mt-3.5 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                <div>
-                  <h3 className="font-serif text-2xl font-bold tracking-tight text-[#f8f5ef] sm:text-3xl">
-                    {siteProfile.certifications[0].name}
-                  </h3>
-                  <p className="mt-1 flex items-center gap-1.5 font-mono text-xs text-[#d9ad5b]">
-                    <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                    Issued by {siteProfile.certifications[0].issuer} •{" "}
-                    {siteProfile.certifications[0].period}
-                  </p>
-                </div>
-
-                <a
-                  href={siteProfile.certifications[0].verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#c48f36] px-4 py-2 text-xs font-bold text-[#181514] transition-colors hover:bg-[#f8f5ef]"
-                >
-                  Verify Certificate
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-
-              <ul className="mt-4 grid gap-2 border-t border-[#f8f5ef]/12 pt-4 text-xs text-[#cfc6ba] sm:grid-cols-3 sm:gap-3">
-                {siteProfile.certifications[0].focusAreas.map((area) => (
-                  <li
-                    key={area}
-                    className="flex items-start gap-2 rounded-xl border border-[#f8f5ef]/10 bg-[#181514]/80 p-2.5"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d9ad5b]"
-                      aria-hidden="true"
-                    />
-                    <span>{area}</span>
-                  </li>
-                ))}
-              </ul>
-            </SpotlightCard>
-
             <div className="divide-y divide-[#231f1d]/10 border-y border-[#231f1d]/10">
               {experienceHighlights.map((item, idx) => (
                 <motion.article
@@ -222,7 +165,7 @@ export function ExperienceSection() {
                 {clientEndorsements.map((card) => (
                   <SpotlightCard
                     key={card.project}
-                    className="flex flex-col justify-between rounded-3xl border border-[#231f1d]/12 bg-[#efe9df] p-5 transition-colors hover:border-[#c48f36]"
+                    className="flex flex-col justify-between rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-5 transition-colors hover:border-[#c48f36]"
                   >
                     <div className="flex h-full flex-col justify-between">
                       <div>
