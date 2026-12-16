@@ -47,11 +47,11 @@ export function Hero({ onInspectProject }: HeroProps) {
   const [isDesktop, setIsDesktop] = useState(false);
   const [liveGithub, setLiveGithub] = useState<{
     publicRepos: number | null;
-    followers: number | null;
+    languages: string[];
     loaded: boolean;
   }>({
     publicRepos: null,
-    followers: null,
+    languages: [],
     loaded: false,
   });
 
@@ -131,19 +131,25 @@ export function Hero({ onInspectProject }: HeroProps) {
           ok?: boolean;
           user?: {
             public_repos?: number | null;
-            followers?: number | null;
           };
+          repos?: Array<{
+            language?: string | null;
+          }>;
         };
-        if (active && data.ok && data.user) {
+        if (active && data.ok) {
+          const detectedLangs = Array.from(
+            new Set(
+              (data.repos ?? [])
+                .map((r) => r.language)
+                .filter((lang): lang is string => Boolean(lang))
+            )
+          ).slice(0, 3);
           setLiveGithub({
             publicRepos:
-              typeof data.user.public_repos === "number"
+              typeof data.user?.public_repos === "number"
                 ? data.user.public_repos
                 : null,
-            followers:
-              typeof data.user.followers === "number"
-                ? data.user.followers
-                : null,
+            languages: detectedLangs,
             loaded: true,
           });
         } else if (active) {
@@ -395,26 +401,21 @@ export function Hero({ onInspectProject }: HeroProps) {
               </button>
             </div>
 
-            {/* Active Architecture Summary & Tech Chips */}
-            <div className="relative z-10 mt-4 mb-4 rounded-2xl border border-[#f8f5ef]/10 bg-[#181514]/85 p-3.5 sm:p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#d9ad5b]">
-                  {activeSystem.roleLabel}
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {activeSystem.tech.slice(0, 4).map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-[#f8f5ef]/12 bg-[#231f1d] px-2 py-0.5 font-mono text-[10px] text-[#cfc6ba]"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+            {/* Compact Active Role & Tech Stack Strip */}
+            <div className="relative z-10 mt-3.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
+              <span className="font-mono text-[11px] font-medium text-[#d9ad5b]">
+                {activeSystem.roleLabel}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {activeSystem.tech.slice(0, 5).map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-[#f8f5ef]/14 bg-[#181514] px-2.5 py-0.5 font-mono text-[10px] text-[#cfc6ba]"
+                  >
+                    {t}
+                  </span>
+                ))}
               </div>
-              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#cfc6ba] sm:text-[13px]">
-                {activeSystem.architectureSummary}
-              </p>
             </div>
 
             <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2.5 border-t border-[#f8f5ef]/12 pt-4 font-mono text-xs">
@@ -448,7 +449,7 @@ export function Hero({ onInspectProject }: HeroProps) {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="flex min-w-0 flex-col gap-4 lg:col-span-5"
+            className="flex min-w-0 flex-col gap-3.5 lg:col-span-5 lg:justify-between"
           >
             <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-5 shadow-xs transition-transform duration-300 hover:-translate-y-0.5">
               <div className="flex items-center justify-between font-mono text-xs text-[#9c6d22]">
@@ -528,65 +529,71 @@ export function Hero({ onInspectProject }: HeroProps) {
               </div>
             </SpotlightCard>
 
-            {/* Live Dynamic GitHub & Availability Telemetry (zero fixed hardcoded metrics) */}
+            {/* High-Value Live GitHub & Target Roles Card (zero weak/static stats) */}
             <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5 sm:p-5">
               <div className="flex items-center justify-between gap-2 border-b border-[#231f1d]/10 pb-2.5 font-mono text-[11px] text-[#9c6d22]">
                 <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider">
                   <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
-                  Live GitHub Telemetry
+                  Shipping &amp; Role Readiness
                 </span>
                 <a
                   href="#github"
-                  className="inline-flex items-center gap-1 font-semibold text-[#1f1b18] transition-colors hover:text-[#9c6d22]"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#1f1b18] transition-colors hover:text-[#9c6d22]"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#c48f36]" />
-                  @{siteProfile.githubUsername}
+                  @{siteProfile.githubUsername} ↗
                 </a>
               </div>
 
-              <div className="mt-3.5 grid grid-cols-3 gap-3">
-                <div>
-                  <p className="font-serif text-2xl font-bold text-[#1f1b18] sm:text-3xl">
+              <div className="mt-3.5 grid items-center gap-4 sm:grid-cols-12">
+                <a
+                  href="#github"
+                  className="group rounded-2xl border border-[#231f1d]/10 bg-[#efe9df]/70 px-3.5 py-2.5 transition-colors hover:border-[#c48f36] sm:col-span-5"
+                >
+                  <p className="font-serif text-2xl font-bold leading-none text-[#1f1b18] group-hover:text-[#9c6d22] sm:text-3xl">
                     {liveGithub.publicRepos !== null ? (
                       <CountUpMetric target={liveGithub.publicRepos} padZero />
                     ) : (
-                      <span className="text-lg font-mono text-[#9c6d22]">
-                        {liveGithub.loaded ? "Live" : "..."}
+                      <span className="font-mono text-base text-[#9c6d22]">
+                        {liveGithub.loaded ? "Active" : "..."}
                       </span>
                     )}
                   </p>
-                  <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
-                    Public Repos
+                  <p className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#655a50]">
+                    Public Repos (Live)
                   </p>
-                </div>
+                  {liveGithub.languages.length > 0 && (
+                    <p className="mt-1 truncate font-mono text-[10px] text-[#9c6d22]">
+                      {liveGithub.languages.join(" • ")}
+                    </p>
+                  )}
+                </a>
 
-                <div>
-                  <p className="font-serif text-2xl font-bold text-[#9c6d22] sm:text-3xl">
-                    {liveGithub.followers !== null ? (
-                      <CountUpMetric target={liveGithub.followers} padZero />
-                    ) : (
-                      <span className="text-lg font-mono text-[#9c6d22]">
-                        {liveGithub.loaded ? "Live" : "..."}
-                      </span>
+                <div className="flex flex-col justify-between gap-2 sm:col-span-7">
+                  <div className="flex flex-wrap gap-1.5">
+                    {["Full-Stack Dev", "Backend (Py / Java)", "Applied AI"].map(
+                      (role) => (
+                        <span
+                          key={role}
+                          className="rounded-full border border-[#231f1d]/12 bg-[#efe9df] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#1f1b18]"
+                        >
+                          {role}
+                        </span>
+                      )
                     )}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
-                    GitHub Followers
-                  </p>
-                </div>
-
-                <div>
-                  <a
-                    href="#contact"
-                    className="group block rounded-xl transition-colors"
-                  >
-                    <p className="font-serif text-xl font-bold text-[#1f1b18] group-hover:text-[#9c6d22] sm:text-2xl">
-                      Global
-                    </p>
-                    <p className="mt-1.5 font-mono text-[11px] leading-snug text-[#655a50]">
-                      Remote &amp; Interns ↗
-                    </p>
-                  </a>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-0.5">
+                    <span className="font-mono text-[10px] text-[#655a50]">
+                      Worldwide Remote &amp; Relocation
+                    </span>
+                    <a
+                      href="#contact"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#231f1d] px-3 py-1 font-mono text-[10px] font-semibold text-[#f8f5ef] transition-colors hover:bg-[#9c6d22]"
+                    >
+                      Hire / Talk
+                      <ArrowUpRight className="h-3 w-3 text-[#d9ad5b]" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </SpotlightCard>

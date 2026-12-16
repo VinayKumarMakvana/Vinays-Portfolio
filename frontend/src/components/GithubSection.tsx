@@ -8,8 +8,8 @@ import {
   BookOpen,
   Code2,
   GitBranch,
+  Layers,
   Star,
-  Users,
 } from "lucide-react";
 import { siteProfile } from "@/data/portfolio";
 import {
@@ -115,16 +115,24 @@ export function GithubSection() {
               </div>
               <div className="rounded-2xl border border-[#231f1d]/12 bg-[#efe9df] p-4 shadow-xs">
                 <div className="flex items-center gap-2 font-mono text-xs text-[#9c6d22]">
-                  <Users className="h-4 w-4" aria-hidden="true" />
-                  Followers
+                  <Layers className="h-4 w-4" aria-hidden="true" />
+                  Active Languages
                 </div>
-                <p className="mt-1 font-serif text-3xl font-bold text-[#1f1b18]">
+                <p className="mt-1.5 truncate font-serif text-xl font-bold text-[#1f1b18] sm:text-2xl">
                   {isLoading
                     ? "..."
-                    : data?.user.followers !== null &&
-                        data?.user.followers !== undefined
-                      ? data.user.followers
-                      : "Active"}
+                    : (() => {
+                        const langs = Array.from(
+                          new Set(
+                            (data?.repos ?? [])
+                              .map((r) => r.language)
+                              .filter((l): l is string => Boolean(l))
+                          )
+                        ).slice(0, 2);
+                        return langs.length > 0
+                          ? langs.join(" / ")
+                          : "Py / TS";
+                      })()}
                 </p>
               </div>
             </div>
