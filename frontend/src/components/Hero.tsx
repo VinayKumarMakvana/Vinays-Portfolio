@@ -20,6 +20,7 @@ import {
   Copy,
   Eye,
   FileText,
+  GitBranch,
   Globe2,
   GraduationCap,
   Layers,
@@ -44,6 +45,15 @@ export function Hero({ onInspectProject }: HeroProps) {
   const [copied, setCopied] = useState(false);
   const [utcTime, setUtcTime] = useState<string>("");
   const [isDesktop, setIsDesktop] = useState(false);
+  const [liveGithub, setLiveGithub] = useState<{
+    publicRepos: number | null;
+    followers: number | null;
+    loaded: boolean;
+  }>({
+    publicRepos: null,
+    followers: null,
+    loaded: false,
+  });
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollY, scrollYProgress } = useScroll({
@@ -109,6 +119,46 @@ export function Hero({ onInspectProject }: HeroProps) {
     updateClock();
     const id = setInterval(updateClock, 30000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const loadLiveGithub = async () => {
+      try {
+        const res = await fetch("/api/github");
+        if (!res.ok) throw new Error("GitHub API unavailable");
+        const data = (await res.json()) as {
+          ok?: boolean;
+          user?: {
+            public_repos?: number | null;
+            followers?: number | null;
+          };
+        };
+        if (active && data.ok && data.user) {
+          setLiveGithub({
+            publicRepos:
+              typeof data.user.public_repos === "number"
+                ? data.user.public_repos
+                : null,
+            followers:
+              typeof data.user.followers === "number"
+                ? data.user.followers
+                : null,
+            loaded: true,
+          });
+        } else if (active) {
+          setLiveGithub((prev) => ({ ...prev, loaded: true }));
+        }
+      } catch {
+        if (active) {
+          setLiveGithub((prev) => ({ ...prev, loaded: true }));
+        }
+      }
+    };
+    loadLiveGithub();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const copyEmail = async () => {
@@ -261,7 +311,7 @@ export function Hero({ onInspectProject }: HeroProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#231f1d]/15 bg-[#231f1d] p-4 text-[#f8f5ef] shadow-[0_24px_60px_-20px_rgba(35,31,29,0.4)] sm:p-6 lg:col-span-7"
+            className="relative flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#231f1d]/15 bg-[#231f1d] p-4 text-[#f8f5ef] shadow-[0_24px_60px_-20px_rgba(35,31,29,0.4)] sm:p-6 lg:col-span-7"
           >
             {/* Subtle Sunburst Specular Sheen */}
             <div
@@ -345,9 +395,31 @@ export function Hero({ onInspectProject }: HeroProps) {
               </button>
             </div>
 
-            <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2.5 font-mono text-xs">
+            {/* Active Architecture Summary & Tech Chips */}
+            <div className="relative z-10 mt-4 mb-4 rounded-2xl border border-[#f8f5ef]/10 bg-[#181514]/85 p-3.5 sm:p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#d9ad5b]">
+                  {activeSystem.roleLabel}
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {activeSystem.tech.slice(0, 4).map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-[#f8f5ef]/12 bg-[#231f1d] px-2 py-0.5 font-mono text-[10px] text-[#cfc6ba]"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#cfc6ba] sm:text-[13px]">
+                {activeSystem.architectureSummary}
+              </p>
+            </div>
+
+            <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2.5 border-t border-[#f8f5ef]/12 pt-4 font-mono text-xs">
               <span className="text-[#cfc6ba]">
-                Click screenshot to inspect pipeline &amp; trade-offs
+                Click preview to inspect pipeline &amp; trade-offs
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -456,32 +528,68 @@ export function Hero({ onInspectProject }: HeroProps) {
               </div>
             </SpotlightCard>
 
-            <div className="grid grid-cols-3 gap-3 rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5 sm:p-5">
-              <div>
-                <p className="font-serif text-2xl font-bold text-[#1f1b18] sm:text-3xl">
-                  <CountUpMetric target={6} padZero />
-                </p>
-                <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
-                  Live Production Builds
-                </p>
+            {/* Live Dynamic GitHub & Availability Telemetry (zero fixed hardcoded metrics) */}
+            <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5 sm:p-5">
+              <div className="flex items-center justify-between gap-2 border-b border-[#231f1d]/10 pb-2.5 font-mono text-[11px] text-[#9c6d22]">
+                <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider">
+                  <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+                  Live GitHub Telemetry
+                </span>
+                <a
+                  href="#github"
+                  className="inline-flex items-center gap-1 font-semibold text-[#1f1b18] transition-colors hover:text-[#9c6d22]"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#c48f36]" />
+                  @{siteProfile.githubUsername}
+                </a>
               </div>
-              <div>
-                <p className="font-serif text-2xl font-bold text-[#9c6d22] sm:text-3xl">
-                  <CountUpMetric target={2} suffix=" Client" />
-                </p>
-                <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
-                  Production Deliveries
-                </p>
+
+              <div className="mt-3.5 grid grid-cols-3 gap-3">
+                <div>
+                  <p className="font-serif text-2xl font-bold text-[#1f1b18] sm:text-3xl">
+                    {liveGithub.publicRepos !== null ? (
+                      <CountUpMetric target={liveGithub.publicRepos} padZero />
+                    ) : (
+                      <span className="text-lg font-mono text-[#9c6d22]">
+                        {liveGithub.loaded ? "Live" : "..."}
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
+                    Public Repos
+                  </p>
+                </div>
+
+                <div>
+                  <p className="font-serif text-2xl font-bold text-[#9c6d22] sm:text-3xl">
+                    {liveGithub.followers !== null ? (
+                      <CountUpMetric target={liveGithub.followers} padZero />
+                    ) : (
+                      <span className="text-lg font-mono text-[#9c6d22]">
+                        {liveGithub.loaded ? "Live" : "..."}
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
+                    GitHub Followers
+                  </p>
+                </div>
+
+                <div>
+                  <a
+                    href="#contact"
+                    className="group block rounded-xl transition-colors"
+                  >
+                    <p className="font-serif text-xl font-bold text-[#1f1b18] group-hover:text-[#9c6d22] sm:text-2xl">
+                      Global
+                    </p>
+                    <p className="mt-1.5 font-mono text-[11px] leading-snug text-[#655a50]">
+                      Remote &amp; Interns ↗
+                    </p>
+                  </a>
+                </div>
               </div>
-              <div>
-                <p className="font-serif text-2xl font-bold text-[#1f1b18] sm:text-3xl">
-                  <CountUpMetric target={100} suffix="%" />
-                </p>
-                <p className="mt-1 font-mono text-[11px] leading-snug text-[#655a50]">
-                  End-to-End Ownership
-                </p>
-              </div>
-            </div>
+            </SpotlightCard>
           </motion.div>
         </div>
       </div>
