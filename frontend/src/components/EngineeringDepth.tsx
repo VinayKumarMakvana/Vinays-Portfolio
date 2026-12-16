@@ -234,7 +234,7 @@ export function EngineeringDepth() {
         <div className="flex flex-col justify-between gap-5 pb-5 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#d9ad5b]">
-              02 / FULL-STACK TECH STACK &amp; LIVE ARCHITECTURE
+              03 / FULL-STACK TECH STACK &amp; LIVE ARCHITECTURE
             </p>
             <h2 className="mt-2 font-serif text-3xl font-bold leading-none tracking-tight text-[#f8f5ef] sm:text-5xl">
               <RevealInView>

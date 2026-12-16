@@ -28,11 +28,11 @@ export function Footer() {
             <a href="#projects" className="hover:text-[#d9ad5b]">
               Work
             </a>
-            <a href="#systems" className="hover:text-[#d9ad5b]">
-              Systems
-            </a>
             <a href="#certificates" className="hover:text-[#d9ad5b]">
               Certs
+            </a>
+            <a href="#systems" className="hover:text-[#d9ad5b]">
+              Systems
             </a>
             <a href="#experience" className="hover:text-[#d9ad5b]">
               Experience

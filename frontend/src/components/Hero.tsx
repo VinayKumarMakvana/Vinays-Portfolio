@@ -294,9 +294,9 @@ export function Hero({ onInspectProject }: HeroProps) {
           </motion.div>
         </motion.div>
 
-        {/* Bento Architecture Showcase Deck */}
-        <div className="mt-7 grid items-stretch gap-4 lg:grid-cols-12 lg:gap-5">
-          {/* Left Featured Deep Espresso Statement Showcase Card (7 Cols) */}
+        {/* Bento Architecture Showcase Deck (Compact 6/6 Split + Full-Width Bottom Bar) */}
+        <div className="mt-6 grid items-stretch gap-3.5 lg:grid-cols-12">
+          {/* Left Compact Project Showcase Card (6 Cols) */}
           <motion.div
             ref={showcaseRef}
             onMouseMove={handleShowcaseMouseMove}
@@ -313,7 +313,7 @@ export function Hero({ onInspectProject }: HeroProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#231f1d]/15 bg-[#231f1d] p-4 text-[#f8f5ef] shadow-[0_24px_60px_-20px_rgba(35,31,29,0.4)] sm:p-5 lg:col-span-7"
+            className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#231f1d]/15 bg-[#231f1d] p-4 text-[#f8f5ef] shadow-[0_20px_48px_-18px_rgba(35,31,29,0.4)] lg:col-span-6"
           >
             {/* Subtle Sunburst Specular Sheen */}
             <div
@@ -326,7 +326,7 @@ export function Hero({ onInspectProject }: HeroProps) {
               }}
             />
 
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#f8f5ef]/12 pb-3.5">
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#f8f5ef]/12 pb-2.5">
               <div className="flex flex-wrap gap-1.5">
                 {spotlightSystems.map((item) => {
                   const active = item.id === activeSystem.id;
@@ -335,7 +335,7 @@ export function Hero({ onInspectProject }: HeroProps) {
                       key={item.id}
                       type="button"
                       onClick={() => setSelectedId(item.id)}
-                      className={`relative rounded-full px-3 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`relative rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
                         active
                           ? "text-[#231f1d]"
                           : "border border-[#f8f5ef]/15 bg-[#181514] text-[#cfc6ba] hover:border-[#c48f36] hover:text-[#f8f5ef]"
@@ -353,12 +353,12 @@ export function Hero({ onInspectProject }: HeroProps) {
                   );
                 })}
               </div>
-              <span className="font-mono text-[11px] font-semibold text-[#d9ad5b]">
+              <span className="font-mono text-[10px] font-semibold text-[#d9ad5b]">
                 #{activeSystem.number} • {activeSystem.badge}
               </span>
             </div>
 
-            <div className="relative z-10 mt-3.5">
+            <div className="relative z-10 mt-3">
               <button
                 type="button"
                 onClick={() => onInspectProject(activeSystem)}
@@ -380,30 +380,30 @@ export function Hero({ onInspectProject }: HeroProps) {
                       alt={`${activeSystem.title} — ${activeSystem.subtitle}`}
                       fill
                       priority
-                      sizes="(max-width: 1024px) 92vw, 55vw"
+                      sizes="(max-width: 1024px) 92vw, 48vw"
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#181514]/85 via-transparent to-transparent" />
                   </motion.div>
                 </AnimatePresence>
-                <div className="absolute right-3.5 bottom-3 left-3.5">
-                  <p className="truncate font-serif text-xl font-bold leading-none text-[#f8f5ef] sm:text-2xl">
+                <div className="absolute right-3 bottom-2.5 left-3">
+                  <p className="truncate font-serif text-lg font-bold leading-none text-[#f8f5ef] sm:text-xl">
                     {activeSystem.title}
                   </p>
-                  <p className="mt-1 truncate font-mono text-[11px] text-[#d9ad5b]">
+                  <p className="mt-0.5 truncate font-mono text-[10px] text-[#d9ad5b]">
                     {activeSystem.subtitle}
                   </p>
                 </div>
               </button>
             </div>
 
-            {/* Clean Single-Row Footer Bar: Top Stack Chips + CTA Buttons */}
-            <div className="relative z-10 mt-4 flex flex-col gap-3 border-t border-[#f8f5ef]/12 pt-3.5 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
+            {/* Compact Single-Row Footer Bar inside Dark Card */}
+            <div className="relative z-10 mt-3 flex flex-col gap-2.5 border-t border-[#f8f5ef]/12 pt-3 font-mono text-[11px] sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-1.5">
                 {activeSystem.tech.slice(0, 3).map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-[#f8f5ef]/15 bg-[#181514] px-2.5 py-0.5 text-[10px] text-[#cfc6ba]"
+                    className="rounded-full border border-[#f8f5ef]/15 bg-[#181514] px-2 py-0.5 text-[10px] text-[#cfc6ba]"
                   >
                     {t}
                   </span>
@@ -413,47 +413,47 @@ export function Hero({ onInspectProject }: HeroProps) {
                 <button
                   type="button"
                   onClick={() => onInspectProject(activeSystem)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#f8f5ef]/20 bg-[#181514] px-3.5 py-2 font-semibold text-[#f8f5ef] hover:border-[#c48f36] cursor-pointer sm:flex-initial sm:py-1.5"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#f8f5ef]/20 bg-[#181514] px-3 py-1.5 text-[11px] font-semibold text-[#f8f5ef] hover:border-[#c48f36] cursor-pointer sm:flex-initial"
                 >
-                  <Eye className="h-3.5 w-3.5 text-[#d9ad5b]" aria-hidden="true" />
+                  <Eye className="h-3 w-3 text-[#d9ad5b]" aria-hidden="true" />
                   Case Study
                 </button>
                 <a
                   href={activeSystem.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#c48f36] px-3.5 py-2 font-bold text-[#181514] hover:bg-[#f8f5ef] sm:flex-initial sm:py-1.5"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#c48f36] px-3 py-1.5 text-[11px] font-bold text-[#181514] hover:bg-[#f8f5ef] sm:flex-initial"
                 >
                   Open Live
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Bento Summary Stack (5 Cols) */}
+          {/* Right Compact Bento Column: Stack + Study/Certification (6 Cols) */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="flex min-w-0 flex-col gap-3.5 lg:col-span-5 lg:justify-between"
+            className="flex min-w-0 flex-col justify-between gap-3.5 lg:col-span-6"
           >
-            <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-5 shadow-xs transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="flex items-center justify-between font-mono text-xs text-[#9c6d22]">
+            <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5 sm:p-5">
+              <div className="flex items-center justify-between font-mono text-[11px] text-[#9c6d22]">
                 <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider">
-                  <Layers className="h-4 w-4" aria-hidden="true" />
+                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                   Core Developer Stack
                 </span>
                 <span>Py #1 • Java #2</span>
               </div>
-              <h2 className="mt-2.5 font-serif text-xl font-bold tracking-tight text-[#1f1b18] sm:text-2xl">
+              <h2 className="mt-2 font-serif text-lg font-bold tracking-tight text-[#1f1b18] sm:text-xl">
                 Full-Stack Web + Applied AI
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#655a50]">
+              <p className="mt-1 text-xs leading-relaxed text-[#655a50] sm:text-[13px]">
                 Async Python FastAPI &amp; ChromaDB RAG pipelines, Java 21+
                 Spring Boot WebSocket services, and Next.js 16 + TypeScript.
               </p>
-              <div className="mt-3.5 flex flex-wrap gap-1.5">
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 {[
                   "Python • FastAPI",
                   "Java • Spring Boot",
@@ -465,7 +465,7 @@ export function Hero({ onInspectProject }: HeroProps) {
                 ].map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-full border border-[#231f1d]/12 bg-[#efe9df] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1f1b18]"
+                    className="rounded-full border border-[#231f1d]/12 bg-[#efe9df] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#1f1b18]"
                   >
                     {chip}
                   </span>
@@ -474,17 +474,17 @@ export function Hero({ onInspectProject }: HeroProps) {
             </SpotlightCard>
 
             {/* Study & Certifications Overview inside Hero */}
-            <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-5 shadow-xs transition-transform duration-300 hover:-translate-y-0.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#9c6d22]">
+            <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#9c6d22]">
                 <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider">
-                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                  <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
                   Study &amp; Certification
                 </span>
                 <span className="rounded-full bg-[#c48f36]/18 px-2.5 py-0.5 text-[10px] font-bold text-[#7a5317]">
                   {siteProfile.education.period} • {siteProfile.education.cgpa} CGPA
                 </span>
               </div>
-              <p className="mt-2 font-serif text-lg font-bold leading-snug text-[#1f1b18]">
+              <p className="mt-1.5 font-serif text-base font-bold leading-snug text-[#1f1b18] sm:text-lg">
                 {siteProfile.education.degree}
               </p>
               <p className="mt-0.5 text-xs font-medium leading-snug text-[#655a50]">
@@ -515,76 +515,63 @@ export function Hero({ onInspectProject }: HeroProps) {
                 </a>
               </div>
             </SpotlightCard>
+          </motion.div>
 
-            {/* High-Value Live GitHub & Target Roles Card (zero weak/static stats) */}
-            <SpotlightCard className="rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5 sm:p-5">
-              <div className="flex items-center justify-between gap-2 border-b border-[#231f1d]/10 pb-2.5 font-mono text-[11px] text-[#9c6d22]">
-                <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider">
-                  <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
-                  Shipping &amp; Role Readiness
-                </span>
+          {/* Bottom Unified Single-Line Bar: Live GitHub + Role Readiness + Hire CTA (12 Cols) */}
+          <SpotlightCard className="rounded-2xl border border-[#231f1d]/12 bg-[#f8f5ef] px-4 py-3 shadow-xs transition-colors hover:border-[#c48f36]/45 sm:px-5 lg:col-span-12">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="#github"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#1f1b18] transition-colors hover:text-[#9c6d22]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#231f1d]/12 bg-[#efe9df] px-3 py-1 font-mono text-[11px] font-semibold text-[#1f1b18] transition-colors hover:border-[#c48f36]"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c48f36]" />
-                  @{siteProfile.githubUsername} ↗
-                </a>
-              </div>
-
-              <div className="mt-3.5 grid items-center gap-4 sm:grid-cols-12">
-                <a
-                  href="#github"
-                  className="group rounded-2xl border border-[#231f1d]/10 bg-[#efe9df]/70 px-3.5 py-2.5 transition-colors hover:border-[#c48f36] sm:col-span-5"
-                >
-                  <p className="font-serif text-2xl font-bold leading-none text-[#1f1b18] group-hover:text-[#9c6d22] sm:text-3xl">
+                  <GitBranch className="h-3.5 w-3.5 text-[#9c6d22]" aria-hidden="true" />
+                  <span className="font-bold">
                     {liveGithub.publicRepos !== null ? (
                       <CountUpMetric target={liveGithub.publicRepos} padZero />
+                    ) : liveGithub.loaded ? (
+                      "Live"
                     ) : (
-                      <span className="font-mono text-base text-[#9c6d22]">
-                        {liveGithub.loaded ? "Active" : "..."}
-                      </span>
+                      "..."
                     )}
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#655a50]">
-                    Public Repos (Live)
-                  </p>
+                  </span>
+                  <span className="text-[#655a50]">Public Repos</span>
                   {liveGithub.languages.length > 0 && (
-                    <p className="mt-1 font-mono text-[10px] text-[#9c6d22]">
+                    <span className="hidden border-l border-[#231f1d]/15 pl-2 text-[#9c6d22] sm:inline">
                       {liveGithub.languages.slice(0, 2).join(" • ")}
-                    </p>
+                    </span>
                   )}
                 </a>
 
-                <div className="flex flex-col justify-between gap-2 sm:col-span-7">
-                  <div className="flex flex-wrap gap-1.5">
-                    {["Full-Stack Dev", "Backend (Py / Java)", "Applied AI"].map(
-                      (role) => (
-                        <span
-                          key={role}
-                          className="rounded-full border border-[#231f1d]/12 bg-[#efe9df] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#1f1b18]"
-                        >
-                          {role}
-                        </span>
-                      )
-                    )}
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                    <span className="font-mono text-[10px] text-[#655a50]">
-                      Worldwide Remote
-                    </span>
-                    <a
-                      href="#contact"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#231f1d] px-3 py-1 font-mono text-[10px] font-semibold text-[#f8f5ef] transition-colors hover:bg-[#9c6d22]"
-                    >
-                      Hire / Talk
-                      <ArrowUpRight className="h-3 w-3 text-[#d9ad5b]" aria-hidden="true" />
-                    </a>
-                  </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {["Full-Stack Dev", "Backend (Py / Java)", "Applied AI"].map(
+                    (role) => (
+                      <span
+                        key={role}
+                        className="rounded-full border border-[#231f1d]/12 bg-[#efe9df]/60 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#1f1b18]"
+                      >
+                        {role}
+                      </span>
+                    )
+                  )}
                 </div>
               </div>
-            </SpotlightCard>
-          </motion.div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#231f1d]/10 pt-2.5 lg:border-t-0 lg:pt-0">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#655a50]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#c48f36]" />
+                  Worldwide Remote &amp; Internships
+                </span>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#231f1d] px-4 py-1.5 font-mono text-[11px] font-semibold text-[#f8f5ef] transition-colors hover:bg-[#9c6d22]"
+                >
+                  Hire / Talk
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#d9ad5b]" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </SpotlightCard>
         </div>
       </div>
 

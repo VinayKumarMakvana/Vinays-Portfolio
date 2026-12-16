@@ -55,9 +55,9 @@ export function PortfolioClient() {
           inspectedProject={inspectedProject}
           onInspectProject={setInspectedProject}
         />
+        <CertificatesSection />
         <EngineeringDepth />
         <WritingSection />
-        <CertificatesSection />
         <ExperienceSection />
         <GithubSection />
         <Contact />

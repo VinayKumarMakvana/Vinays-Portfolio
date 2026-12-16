@@ -55,14 +55,14 @@ export function CertificatesSection() {
   return (
     <section
       id="certificates"
-      className="overflow-x-clip border-t border-[#231f1d]/10 bg-[#f8f5ef] py-10 text-[#1f1b18] md:py-14"
+      className="overflow-x-clip border-t border-[#231f1d]/10 bg-[#efe9df] py-10 text-[#1f1b18] md:py-14"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 pb-5 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#9c6d22]">
-              04 / VERIFIED CREDENTIAL &amp; CERTIFICATION
+              02 / VERIFIED CREDENTIAL &amp; CERTIFICATION
             </p>
             <h2 className="mt-2 font-serif text-4xl font-bold leading-none tracking-tight text-[#1f1b18] sm:text-5xl">
               <RevealInView>

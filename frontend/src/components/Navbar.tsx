@@ -23,9 +23,9 @@ interface NavbarProps {
 
 const navLinks = [
   { name: "Work", href: "#projects" },
+  { name: "Certs", href: "#certificates" },
   { name: "Systems", href: "#systems" },
   { name: "Notes", href: "#writing" },
-  { name: "Certs", href: "#certificates" },
   { name: "Delivery", href: "#experience" },
   { name: "GitHub", href: "#github" },
 ];

@@ -14,13 +14,13 @@ export function WritingSection() {
   return (
     <section
       id="writing"
-      className="overflow-x-clip border-t border-[#231f1d]/10 bg-[#efe9df] py-10 text-[#1f1b18] transition-colors md:py-14"
+      className="overflow-x-clip border-t border-[#231f1d]/10 bg-[#f8f5ef] py-10 text-[#1f1b18] transition-colors md:py-14"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 pb-5 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#9c6d22]">
-              03 / TECHNICAL WRITING &amp; DEVELOPER NOTES
+              04 / TECHNICAL WRITING &amp; DEVELOPER NOTES
             </p>
             <h2 className="mt-2 font-serif text-4xl font-bold leading-none tracking-tight text-[#1f1b18] sm:text-5xl">
               <RevealInView>
@@ -35,7 +35,7 @@ export function WritingSection() {
           <Link
             href="/writing"
             data-cursor="READ ALL"
-            className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#231f1d]/15 bg-[#f8f5ef] px-4 py-2 text-xs font-semibold text-[#1f1b18] hover:border-[#c48f36] md:self-auto"
+            className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#231f1d]/15 bg-[#efe9df] px-4 py-2 text-xs font-semibold text-[#1f1b18] hover:border-[#c48f36] md:self-auto"
           >
             <BookOpenText className="h-3.5 w-3.5 text-[#9c6d22]" aria-hidden="true" />
             All Articles ({articlesData.length})
@@ -59,7 +59,7 @@ export function WritingSection() {
               }}
               className="group min-w-0 transition-transform duration-300 hover:-translate-y-1.5"
             >
-              <SpotlightCard className="flex h-full flex-col justify-between rounded-3xl border border-[#231f1d]/12 bg-[#f8f5ef] p-5 shadow-xs transition-colors hover:border-[#c48f36] sm:p-6">
+              <SpotlightCard className="flex h-full flex-col justify-between rounded-3xl border border-[#231f1d]/12 bg-[#efe9df] p-5 shadow-xs transition-colors hover:border-[#c48f36] sm:p-6">
                 <div>
                   <div className="flex items-center justify-between font-mono text-[11px] text-[#655a50]">
                     <span className="rounded-full bg-[#c48f36]/18 px-2.5 py-0.5 font-semibold text-[#7a5317]">
