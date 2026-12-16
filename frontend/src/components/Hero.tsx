@@ -60,10 +60,8 @@ export function Hero({ onInspectProject }: HeroProps) {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const monolithY = useTransform(scrollYProgress, [0, 1], [0, 32]);
-  const bentoScale = useTransform(scrollYProgress, [0, 1], [1, 0.975]);
-  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -28]);
-  const headlineOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.7]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const headlineOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.75]);
 
   const scrollVelocity = useVelocity(scrollY);
   const rawSkew = useTransform(scrollVelocity, [-1800, 1800], [-4, 4]);
@@ -205,7 +203,7 @@ export function Hero({ onInspectProject }: HeroProps) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c48f36] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c48f36]" />
             </span>
-            <span className="truncate font-semibold">
+            <span className="font-semibold leading-tight">
               Open Worldwide • Full-Time, Internships &amp; Global Relocation
             </span>
             {utcTime && (
@@ -220,7 +218,7 @@ export function Hero({ onInspectProject }: HeroProps) {
             FULL-STACK DEVELOPER • PYTHON, JAVA &amp; TYPESCRIPT
           </p>
 
-          <h1 className="font-serif text-[2.5rem] font-bold leading-[1.03] tracking-[-0.035em] text-[#1f1b18] sm:text-[3.75rem] lg:text-[4.65rem]">
+          <h1 className="font-serif text-[2.2rem] font-bold leading-[1.04] tracking-[-0.035em] text-[#1f1b18] sm:text-[3.75rem] lg:text-[4.65rem]">
             <RevealLine delay={0.02}>Full-Stack Developer</RevealLine>
             <RevealLine delay={0.12}>
               <span className="font-editorial bg-gradient-to-r from-[#231f1d] via-[#9c6d22] to-[#c48f36] bg-clip-text pr-1 text-[1.05em] text-transparent">
@@ -306,8 +304,6 @@ export function Hero({ onInspectProject }: HeroProps) {
             style={
               isDesktop
                 ? {
-                    y: monolithY,
-                    scale: bentoScale,
                     rotateX: tiltX,
                     rotateY: tiltY,
                     transformPerspective: 1200,
@@ -317,7 +313,7 @@ export function Hero({ onInspectProject }: HeroProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#231f1d]/15 bg-[#231f1d] p-4 text-[#f8f5ef] shadow-[0_24px_60px_-20px_rgba(35,31,29,0.4)] sm:p-6 lg:col-span-7"
+            className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#231f1d]/15 bg-[#231f1d] p-4 text-[#f8f5ef] shadow-[0_24px_60px_-20px_rgba(35,31,29,0.4)] sm:p-5 lg:col-span-7"
           >
             {/* Subtle Sunburst Specular Sheen */}
             <div
@@ -362,7 +358,7 @@ export function Hero({ onInspectProject }: HeroProps) {
               </span>
             </div>
 
-            <div className="relative z-10 mt-4">
+            <div className="relative z-10 mt-3.5">
               <button
                 type="button"
                 onClick={() => onInspectProject(activeSystem)}
@@ -401,32 +397,23 @@ export function Hero({ onInspectProject }: HeroProps) {
               </button>
             </div>
 
-            {/* Compact Active Role & Tech Stack Strip */}
-            <div className="relative z-10 mt-3.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
-              <span className="font-mono text-[11px] font-medium text-[#d9ad5b]">
-                {activeSystem.roleLabel}
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {activeSystem.tech.slice(0, 5).map((t) => (
+            {/* Clean Single-Row Footer Bar: Top Stack Chips + CTA Buttons */}
+            <div className="relative z-10 mt-4 flex flex-col gap-3 border-t border-[#f8f5ef]/12 pt-3.5 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {activeSystem.tech.slice(0, 3).map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-[#f8f5ef]/14 bg-[#181514] px-2.5 py-0.5 font-mono text-[10px] text-[#cfc6ba]"
+                    className="rounded-full border border-[#f8f5ef]/15 bg-[#181514] px-2.5 py-0.5 text-[10px] text-[#cfc6ba]"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-            </div>
-
-            <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2.5 border-t border-[#f8f5ef]/12 pt-4 font-mono text-xs">
-              <span className="text-[#cfc6ba]">
-                Click preview to inspect pipeline &amp; trade-offs
-              </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onInspectProject(activeSystem)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#f8f5ef]/20 bg-[#181514] px-3.5 py-1.5 font-semibold text-[#f8f5ef] hover:border-[#c48f36] cursor-pointer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#f8f5ef]/20 bg-[#181514] px-3.5 py-2 font-semibold text-[#f8f5ef] hover:border-[#c48f36] cursor-pointer sm:flex-initial sm:py-1.5"
                 >
                   <Eye className="h-3.5 w-3.5 text-[#d9ad5b]" aria-hidden="true" />
                   Case Study
@@ -435,7 +422,7 @@ export function Hero({ onInspectProject }: HeroProps) {
                   href={activeSystem.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#c48f36] px-3.5 py-1.5 font-bold text-[#181514] hover:bg-[#f8f5ef]"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#c48f36] px-3.5 py-2 font-bold text-[#181514] hover:bg-[#f8f5ef] sm:flex-initial sm:py-1.5"
                 >
                   Open Live
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -563,8 +550,8 @@ export function Hero({ onInspectProject }: HeroProps) {
                     Public Repos (Live)
                   </p>
                   {liveGithub.languages.length > 0 && (
-                    <p className="mt-1 truncate font-mono text-[10px] text-[#9c6d22]">
-                      {liveGithub.languages.join(" • ")}
+                    <p className="mt-1 font-mono text-[10px] text-[#9c6d22]">
+                      {liveGithub.languages.slice(0, 2).join(" • ")}
                     </p>
                   )}
                 </a>
@@ -582,9 +569,9 @@ export function Hero({ onInspectProject }: HeroProps) {
                       )
                     )}
                   </div>
-                  <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                     <span className="font-mono text-[10px] text-[#655a50]">
-                      Worldwide Remote &amp; Relocation
+                      Worldwide Remote
                     </span>
                     <a
                       href="#contact"

@@ -285,7 +285,7 @@ export function EngineeringDepth() {
                   key={key}
                   type="button"
                   onClick={() => startSimulation(key)}
-                  className={`rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`max-w-full rounded-2xl px-3 py-1.5 text-left font-mono text-[11px] font-semibold leading-snug transition-colors cursor-pointer sm:rounded-full sm:px-3.5 sm:text-xs ${
                     simKey === key
                       ? "bg-[#f8f5ef] text-[#231f1d]"
                       : "border border-[#f8f5ef]/15 bg-[#231f1d] text-[#cfc6ba] hover:border-[#c48f36]"
