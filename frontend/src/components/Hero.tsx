@@ -15,6 +15,7 @@ import {
 import {
   ArrowDownRight,
   ArrowUpRight,
+  Award,
   Check,
   Copy,
   Eye,
@@ -429,13 +430,29 @@ export function Hero({ onInspectProject }: HeroProps) {
               <p className="mt-0.5 text-xs font-medium leading-snug text-[#655a50]">
                 {siteProfile.education.university}
               </p>
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-[#231f1d]/10 pt-2.5 text-xs">
-                <span className="font-semibold text-[#1f1b18]">
-                  {siteProfile.certifications[0].name} ({siteProfile.certifications[0].issuer})
-                </span>
-                <span className="rounded-full border border-[#9c6d22]/25 bg-[#efe9df] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7a5317]">
-                  {siteProfile.certifications[0].period}
-                </span>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#231f1d]/10 pt-2.5 text-xs">
+                <div className="min-w-0">
+                  <p className="inline-flex items-center gap-1.5 font-semibold text-[#1f1b18]">
+                    <Award className="h-3.5 w-3.5 shrink-0 text-[#9c6d22]" aria-hidden="true" />
+                    <span className="truncate">
+                      {siteProfile.certifications[0].name}
+                    </span>
+                  </p>
+                  <p className="mt-0.5 font-mono text-[10px] text-[#655a50]">
+                    {siteProfile.certifications[0].issuer} •{" "}
+                    {siteProfile.certifications[0].period} • ID:{" "}
+                    {siteProfile.certifications[0].serialNo}
+                  </p>
+                </div>
+                <a
+                  href={siteProfile.certifications[0].verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#231f1d] px-3 py-1 font-mono text-[10px] font-semibold text-[#f8f5ef] transition-colors hover:bg-[#9c6d22]"
+                >
+                  Verify
+                  <ArrowUpRight className="h-3 w-3 text-[#d9ad5b]" aria-hidden="true" />
+                </a>
               </div>
             </SpotlightCard>
 

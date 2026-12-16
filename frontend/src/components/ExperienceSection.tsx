@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
+  ArrowUpRight,
+  Award,
   CheckCircle2,
   FileText,
   Globe2,
   GraduationCap,
   Quote,
+  ShieldCheck,
 } from "lucide-react";
 import { experienceHighlights, siteProfile } from "@/data/portfolio";
 import {
@@ -83,21 +86,16 @@ export function ExperienceSection() {
                     className="h-4 w-4 text-[#c48f36]"
                     aria-hidden="true"
                   />
-                  Education &amp; Certification
+                  Academic Foundation
                 </div>
                 <p className="mt-1.5 text-sm font-semibold text-[#1f1b18]">
                   {siteProfile.education.degree} ({siteProfile.education.period} •{" "}
-                  {siteProfile.education.status})
+                  {siteProfile.education.cgpa} CGPA)
                 </p>
                 <p className="mt-0.5 text-xs text-[#655a50]">
                   {siteProfile.education.university}
                 </p>
-                <p className="mt-2 border-t border-[#231f1d]/10 pt-2 text-xs font-medium text-[#1f1b18]">
-                  Certification: {siteProfile.certifications[0].name} (
-                  {siteProfile.certifications[0].period} •{" "}
-                  {siteProfile.certifications[0].status})
-                </p>
-                <p className="mt-1 text-xs text-[#655a50]">
+                <p className="mt-2 border-t border-[#231f1d]/10 pt-2 text-xs text-[#655a50]">
                   Core: {siteProfile.education.coursework}.
                 </p>
               </div>
@@ -114,8 +112,62 @@ export function ExperienceSection() {
             </div>
           </div>
 
-          {/* Right Deliverables Feed + Client Endorsements (7 Cols) */}
+          {/* Right Deliverables Feed + Client Endorsements + Flagship Credential (7 Cols) */}
           <div className="min-w-0 space-y-7 lg:col-span-7">
+            {/* Flagship Verified Certification Spotlight */}
+            <SpotlightCard
+              spotlightColor="rgba(217, 173, 91, 0.16)"
+              className="rounded-3xl border border-[#c48f36]/40 bg-[#231f1d] p-5 text-[#f8f5ef] shadow-[0_18px_42px_-16px_rgba(35,31,29,0.45)] sm:p-6"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c48f36]/20 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#d9ad5b]">
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  Verified Flagship Credential
+                </span>
+                <span className="rounded-full border border-[#f8f5ef]/15 bg-[#181514] px-3 py-1 font-mono text-[11px] text-[#cfc6ba]">
+                  Serial: {siteProfile.certifications[0].serialNo}
+                </span>
+              </div>
+
+              <div className="mt-3.5 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                <div>
+                  <h3 className="font-serif text-2xl font-bold tracking-tight text-[#f8f5ef] sm:text-3xl">
+                    {siteProfile.certifications[0].name}
+                  </h3>
+                  <p className="mt-1 flex items-center gap-1.5 font-mono text-xs text-[#d9ad5b]">
+                    <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                    Issued by {siteProfile.certifications[0].issuer} •{" "}
+                    {siteProfile.certifications[0].period}
+                  </p>
+                </div>
+
+                <a
+                  href={siteProfile.certifications[0].verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#c48f36] px-4 py-2 text-xs font-bold text-[#181514] transition-colors hover:bg-[#f8f5ef]"
+                >
+                  Verify Certificate
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+
+              <ul className="mt-4 grid gap-2 border-t border-[#f8f5ef]/12 pt-4 text-xs text-[#cfc6ba] sm:grid-cols-3 sm:gap-3">
+                {siteProfile.certifications[0].focusAreas.map((area) => (
+                  <li
+                    key={area}
+                    className="flex items-start gap-2 rounded-xl border border-[#f8f5ef]/10 bg-[#181514]/80 p-2.5"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d9ad5b]"
+                      aria-hidden="true"
+                    />
+                    <span>{area}</span>
+                  </li>
+                ))}
+              </ul>
+            </SpotlightCard>
+
             <div className="divide-y divide-[#231f1d]/10 border-y border-[#231f1d]/10">
               {experienceHighlights.map((item, idx) => (
                 <motion.article

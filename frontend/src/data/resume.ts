@@ -174,8 +174,9 @@ export const resumeData: ResumeData = {
     {
       name: "Full-Stack Development with AI Career Program",
       issuer: "SkillEcted",
-      meta: "2026 – 2027 • In Progress",
-      verifyUrl: "https://vinays-world.vercel.app/#experience",
+      meta: "2026–27 • ID: UJCEEBRC",
+      verifyUrl:
+        "https://www.skillected.com/share-certificate?serialno=UJCEEBRC",
     },
     {
       name: "Python Backend & FastAPI Engineering",

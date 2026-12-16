@@ -79,7 +79,15 @@ export const siteProfile = {
       name: "Full-Stack Development with AI Career Program",
       issuer: "SkillEcted",
       period: "2026 – 2027",
-      status: "In Progress",
+      status: "Verified Flagship Program",
+      serialNo: "UJCEEBRC",
+      verifyUrl:
+        "https://www.skillected.com/share-certificate?serialno=UJCEEBRC",
+      focusAreas: [
+        "End-to-End Full-Stack Engineering (React, Next.js, Node.js, Python & Java)",
+        "Applied Generative AI, RAG Architectures & Schema-Validated LLMs",
+        "Database Design, Dockerized Services & Production Cloud Delivery",
+      ],
     },
   ],
 } as const;

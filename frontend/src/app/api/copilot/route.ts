@@ -174,7 +174,7 @@ function resolveGroundedAnswer(question: string): CopilotResponseBody {
     q.includes("algorithm")
   ) {
     return {
-      answer: `Vinay is pursuing a ${siteProfile.education.degree} (${siteProfile.education.period}) at ${siteProfile.education.university}, alongside his ${siteProfile.certifications[0].name} Certification (${siteProfile.certifications[0].period} • ${siteProfile.certifications[0].status}) and core CS foundations in ${siteProfile.education.coursework}.`,
+      answer: `Vinay is pursuing a ${siteProfile.education.degree} (${siteProfile.education.period}, ${siteProfile.education.cgpa} CGPA) at ${siteProfile.education.university}, alongside his verified ${siteProfile.certifications[0].name} at ${siteProfile.certifications[0].issuer} (${siteProfile.certifications[0].period} • Serial: ${siteProfile.certifications[0].serialNo}, verify at ${siteProfile.certifications[0].verifyUrl}).`,
       needsDirectContact: false,
       mode: "grounded",
     };

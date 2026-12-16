@@ -99,8 +99,17 @@ export function RecruiterBriefModal() {
                   Study &amp; Certification
                 </p>
                 <p className="mt-1.5 text-sm font-semibold text-[#1f1b18]">
-                  BCA (2025–2028) • MCU Bhopal + Full-Stack with AI Cert (2026–2027)
+                  BCA (7.9 CGPA, MCU Bhopal) • SkillEcted AI Program
                 </p>
+                <a
+                  href={siteProfile.certifications[0].verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#9c6d22] underline underline-offset-2 hover:text-[#1f1b18]"
+                >
+                  Verify Cert ({siteProfile.certifications[0].serialNo})
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
               </div>
             </div>
 
