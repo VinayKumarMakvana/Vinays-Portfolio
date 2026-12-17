@@ -57,7 +57,7 @@ export interface ResumeData {
 export const resumeData: ResumeData = {
   header: {
     name: "Vinay Kumar Makvana",
-    title: "Full-Stack Developer | Applied AI",
+    title: "Full-Stack Developer with AI | AI-Powered Applications",
     tagline:
       "Building scalable web applications, real-time APIs, and AI-powered software solutions.",
     email: "vkmakvana.dev@gmail.com",
@@ -72,7 +72,7 @@ export const resumeData: ResumeData = {
   },
 
   summary:
-    "Full-Stack Developer with AI specializing in end-to-end web applications, real-time WebSocket & REST APIs, and schema-enforced LLM workflows across Python (FastAPI), Java (Spring Boot), Next.js, and TypeScript. Completed SkillEcted's Full-Stack Development with AI Career Program (Dec 2025 – Dec 2026), with a proven record shipping production client platforms (Zipflo, Anant Movies) and AI tooling backed by PostgreSQL, MySQL, MongoDB, and Docker.",
+    "Full-Stack Developer (BCA, 2028) who has completed the Full Stack Development with AI Career Program at SkillEcted. Built and deployed multiple live projects, including real client work, using React, Node.js, Java Spring Boot and Python FastAPI. Experienced in real-time systems with WebSockets, AI features using OpenAI and Gemini APIs, and shipping production-ready apps.",
 
   skills: [
     {
@@ -81,27 +81,27 @@ export const resumeData: ResumeData = {
     },
     {
       category: "Frontend",
-      items: "React 19, Next.js (App Router), HTML5, CSS3, Tailwind CSS, Redux Toolkit, Framer Motion, Three.js",
+      items: "React.js, Next.js, Redux Toolkit, HTML5, CSS3, Tailwind CSS, Responsive Design",
     },
     {
       category: "Backend",
-      items: "FastAPI, Spring Boot, Node.js, Express 5, REST APIs, WebSockets, JWT & Clerk Auth",
+      items: "Node.js, Express.js, Spring Boot, FastAPI, REST APIs, WebSockets, JWT Authentication",
     },
     {
       category: "Databases",
-      items: "MongoDB (Motor & Mongoose), PostgreSQL, MySQL, ChromaDB",
+      items: "MongoDB, MySQL, PostgreSQL, ChromaDB",
     },
     {
       category: "AI / Applied LLM",
-      items: "OpenAI API, Google Gemini (@google/genai), LangChain, RAG Pipelines, Prompt Engineering",
+      items: "OpenAI API, Gemini API, RAG (ChromaDB, LangChain), Prompt/Schema Validation (Zod)",
     },
     {
       category: "Tools & Platforms",
-      items: "Git, GitHub, Docker, Linux, GitHub Actions CI/CD, Vercel, Render, Postman, Vite",
+      items: "Git, GitHub, Docker, Postman, Vercel, Render, Vite, VS Code",
     },
     {
       category: "Core Concepts",
-      items: "DSA (Python & Java), OOP, DBMS, Operating Systems, Computer Networks, System Design",
+      items: "OOP, Data Structures, DBMS, Operating Systems, Computer Networks, System Design",
     },
   ],
 
@@ -113,45 +113,44 @@ export const resumeData: ResumeData = {
       codeUrl: "https://github.com/VinayKumarMakvana?tab=repositories",
       liveUrl: "https://www.zipflo.store/",
       bullets: [
-        "Built a production client hyperlocal marketplace connecting nearby buyers and sellers with location discovery & checkout.",
-        "Engineered a containerized Java Spring Boot + MongoDB backend supporting seller inventory, orders & role workflows.",
-        "Implemented stateful WebSocket event channels for real-time order synchronization, eliminating redundant HTTP polling.",
-      ],
-    },
-    {
-      title: "Anant Movies",
-      subtitle: "Film Production Studio & Showreel Platform (Client Project)",
-      tech: ["React 19", "TypeScript", "Vite 8", "Three.js"],
-      codeUrl: "https://github.com/VinayKumarMakvana/anant-movies",
-      liveUrl: "https://anant-movies.vercel.app/",
-      bullets: [
-        "Delivered a production film studio website organizing completed productions, upcoming slates, reels & galleries.",
-        "Architected strict TypeScript React 19 UI modules bundled with Vite 8 and Tailwind CSS v4 for clean slate updates.",
-        "Integrated interactive Three.js / React Three Fiber 3D visuals paired with responsive Framer Motion transitions.",
+        "Built a hyperlocal marketplace helping buyers discover nearby shops & place orders end to end for a real client.",
+        "Implemented role-based auth, merchant inventory & geolocation distance discovery with Spring Boot + MongoDB.",
+        "Replaced client polling with WebSocket push notifications for real-time order updates and concurrency controls.",
       ],
     },
     {
       title: "Interview AI",
-      subtitle: "AI Career Coach & Structured PDF Resume Builder",
+      subtitle: "AI Career Coach & Structured Resume Generator",
       tech: ["React 19", "Express 5", "Gemini AI", "Puppeteer"],
       codeUrl: "https://github.com/VinayKumarMakvana/Interview-Plan",
       liveUrl: "https://interview-plan-blue.vercel.app/",
       bullets: [
-        "Built an end-to-end interview prep platform with Multer + pdf-parse PDF extraction and JWT token-blacklist auth.",
-        "Integrated @google/genai enforced via zod-to-json-schema for deterministic match scoring, skill-gap & interview Q&A.",
-        "Added headless Puppeteer rendering to export role-tailored ATS PDF resumes alongside persistent MongoDB report histories.",
+        "Built an AI career coach that parses uploaded PDF resumes and generates personalized interview prep via Gemini API.",
+        "Used Zod schema validation to guarantee structured AI outputs so the app never breaks on unpredictable responses.",
+        "Added headless Puppeteer export to generate and download structured ATS PDF resumes with MongoDB history.",
+      ],
+    },
+    {
+      title: "BugMind AI",
+      subtitle: "AI Code Analysis Platform & Cloud Web IDE",
+      tech: ["Next.js", "FastAPI", "ChromaDB", "Semgrep"],
+      codeUrl: "https://github.com/VinayKumarMakvana/bugmind-ai",
+      liveUrl: "https://bugmind-ai.vercel.app/",
+      bullets: [
+        "Built a codebase scanner detecting bugs & security issues with full repository context instead of generic AI answers.",
+        "Combined static scanners (Semgrep, Bandit) with a ChromaDB + LangChain RAG pipeline grounded in real code.",
+        "Engineered an async Python FastAPI backend streaming results live (SSE) paired with a Monaco web editor.",
       ],
     },
     {
       title: "MCU BCA",
-      subtitle: "University Academic Hub & Timed Exam Simulator",
-      tech: ["React", "Redux Toolkit", "Clerk Auth", "Tailwind"],
+      subtitle: "University Academic Study Hub & Timed Exam Simulator",
+      tech: ["React", "Redux Toolkit", "Clerk Auth", "PWA"],
       codeUrl: "https://github.com/VinayKumarMakvana?tab=repositories",
       liveUrl: "https://mcu-bca.vercel.app/",
       bullets: [
-        "Built a student learning platform providing semester-wise organized notes, syllabus modules, practicals & model answers.",
-        "Developed a timed 16-mark descriptive exam simulator backed by Redux Toolkit for timer, progress & state management.",
-        "Integrated Clerk authentication for zero-friction student sessions with responsive Tailwind CSS and fast Vite delivery.",
+        "Built an academic hub for MCU BCA students with semester-wise notes, syllabus guides, practicals & exam simulator.",
+        "Managed app state via Redux Toolkit, integrated Clerk authentication & shipped as an installable mobile PWA.",
       ],
     },
   ],
@@ -160,7 +159,7 @@ export const resumeData: ResumeData = {
     {
       degree: "Bachelor of Computer Applications (BCA)",
       institution: "Rajrani College, Kota (Affiliated to MCU, Bhopal)",
-      meta: "2025 – 2028 (Pursuing)  |  CGPA: 7.9 / 10",
+      meta: "2025 – 2028 (Expected)  |  CGPA: 7.9 / 10",
     },
     {
       degree: "Senior Secondary (Class XII)",
@@ -175,16 +174,16 @@ export const resumeData: ResumeData = {
   certifications: certificatesData.map((cert) => ({
     name: cert.name,
     issuer: cert.issuer,
-    meta: `Enrolled ${cert.enrolled} • Issued ${cert.issued} • ID: ${cert.serialNo}`,
+    meta: `Completed ${cert.issued} • 1-yr Program • ID: ${cert.serialNo}`,
     verifyUrl: cert.verifyUrl,
   })),
 
   /**
-   * Technical Expertise & Profile Highlights (synced with your 1st screenshot, trimmed only to fit 1 single line each).
+   * Technical Expertise & Profile Highlights (trimmed cleanly to fit 1 single line each).
    */
   expertiseHighlights: [
-    "Full-Stack Delivery: End-to-end architecture across React / Next.js frontends, REST & WebSocket APIs, auth flows & DB design.",
-    "Applied AI & Backends: Schema-enforced LLM integrations (Zod/Pydantic), async Python FastAPI, Java Spring Boot & Docker.",
+    "Coursework Focus: DSA, DBMS, MySQL, OS, Networks, Java, Python, Software Engineering, Cyber Security & Cloud.",
+    "Applied AI & Backends: Schema-enforced LLM workflows (Zod/Pydantic), async Python FastAPI, Spring Boot & Docker.",
     "Developer Community & Reach: 1,600+ followers and 500+ connections on LinkedIn; 6+ shipped live web & AI builds.",
     "Global Collaboration Readiness: Open to worldwide remote Full-Stack roles, internships, and international relocation.",
   ],
